@@ -137,6 +137,6 @@ The reason I ask for a verified birth time before I read a chart isn't bureaucra
 
 You deserve a reading that maps *your* actual life. That starts with getting the coordinates right.
 
-If you can't find your time, some techniques only need your birthday. [The 2027 report](/2027), on sale through January 31, 2027, uses one of them, and it leaves out the part that depends on a birth time.
+If you can't find your time, some techniques only need your birthday. [The 2027 report](/2027), on sale through January 31, 2027, uses one of them, and it leaves out the parts that depend on a birth time.
 
 If you have your birth data verified and you're ready for a reading that goes deeper than your Sun sign, [I'd be glad to take a look](/book).

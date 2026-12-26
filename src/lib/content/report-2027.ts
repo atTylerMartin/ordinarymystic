@@ -30,7 +30,7 @@ export const REPORT_PAGE = {
 
   gets: {
     title: "What lands in your inbox",
-    body: "A PDF of about 400 words, short enough to read over coffee and worth coming back to in July. It has two parts.",
+    body: "A PDF of about 450 words, short enough to read over coffee and worth coming back to in July. It has two parts.",
     one: {
       label: "Part one",
       title: "Your rising sign's 2027",
@@ -45,12 +45,13 @@ export const REPORT_PAGE = {
         "What I see in them: what to lean into, what to go easy on, and what helps",
         "The two themes of your 2027, and the day one hands over to the other",
         "The planet that guides your year, and where it sits in your chart",
+        "Your 2027 solar return, and what it adds to your theme",
       ],
       note: "I write this part for you and nobody else.",
     },
     noTime: {
       title: "Don't know your birth time?",
-      body: "Your rising sign depends on it, and I won't guess. You'd get five cards in place of three, plus both themes of your year. That's about 280 words, all of it written for you, at the same price.",
+      body: "Your rising sign depends on it, and I won't guess. I can't read your solar return without it, so you'd get five cards and both themes of your year. That's about 280 words, all of it written for you, at the same price.",
       link: { href: "/guides/why-birth-time", label: "Why birth time matters" },
     },
   },
@@ -72,12 +73,13 @@ export const REPORT_PAGE = {
     title: "The method is a lot older than I am",
     body: [
       "The cards are my own reading. The timing comes from a tradition that astrologers have been using, arguing about, and passing down for a very long time.",
-      "It's called annual profections. You start at your birth and count one house of your chart for every birthday. The house you land on is the topic of your year, and the planet that rules it is your guide.",
+      "It starts with annual profections: count one house of your chart for every birthday, and the house you land on is the topic of your year. The planet that rules it is your guide.",
+      "Then I read your solar return, the chart for the moment the Sun comes back to where it was when you were born. It fills in the details.",
     ],
     steps: [
       {
         when: "About 2,000 years ago",
-        what: "Astrologers in the ancient Mediterranean count houses to find the topic of a person's year. It becomes one of the most widely used timing techniques in Hellenistic astrology.",
+        what: "Astrologers in the ancient Mediterranean count houses to find the topic of a person's year. Counting houses becomes one of the most widely used timing techniques in Hellenistic astrology.",
       },
       {
         when: "The second century",
@@ -173,18 +175,18 @@ export const REPORT_PAGE = {
       id: "no-time",
       question: "What if I don't know my birth time?",
       answer:
-        "Write \"don't know\" where checkout asks for it. It changes what you get: five cards in place of three, plus both themes of your year, all of it written for you. The rising sign part is the one thing I leave out, because it depends on the time.",
+        "Write \"don't know\" where checkout asks for it. It changes what you get: five cards in place of three, plus both themes of your year, all of it written for you. I leave out the rising sign part, your guiding planet, and your solar return, because all three depend on the time.",
     },
     {
       id: "rough-time",
       question: "What if I only know roughly when I was born?",
       answer:
-        "Put it in at checkout, and tell me how rough it is. This report needs your rising sign and not the exact degree, so a close time often settles it. If yours could be either of two signs, I'll email you before I write.",
+        "Put it in at checkout, and tell me how rough it is. A close time often settles your rising sign, and I'll only use what your solar return can still show. If your rising sign could be either of two signs, I'll email you before I write.",
     },
     {
       id: "january",
       question: "What if my birthday is in January or December?",
-      answer: "Then one theme covers almost your whole year, and that's where I'll spend the words.",
+      answer: "Then one theme covers almost your whole year, and that's where I'll spend the words. I'll read the solar return that goes with it.",
     },
     {
       id: "recorded",
