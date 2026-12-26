@@ -1,6 +1,6 @@
 "use client";
 
-import { useSyncExternalStore } from "react";
+import { useReportClosed } from "@/components/report-2027/while-open";
 import { TrackedLink } from "@/components/tracked-link";
 import { buttonVariants } from "@/components/button";
 import { CONTACT_EMAIL } from "@/lib/config";
@@ -8,16 +8,7 @@ import { REPORT_PAGE as C } from "@/lib/content/report-2027";
 import { REPORT_2027 as R } from "@/lib/offerings";
 import { cn } from "@/lib/utils";
 
-const noop = () => () => {};
-
-/** True once the sale has ended. The page is static, so the browser decides. */
-export function useReportClosed(): boolean {
-  return useSyncExternalStore(
-    noop,
-    () => Date.now() >= Date.parse(R.closesAt),
-    () => false,
-  );
-}
+export { WhileOpen, useReportClosed } from "@/components/report-2027/while-open";
 
 export function OrderButton({
   className,
@@ -58,15 +49,4 @@ export function OrderButton({
       {C.cta}
     </TrackedLink>
   );
-}
-
-/** Shows its children only while the report is on sale. */
-export function WhileOpen({
-  children,
-  fallback = null,
-}: {
-  children: React.ReactNode;
-  fallback?: React.ReactNode;
-}) {
-  return <>{useReportClosed() ? fallback : children}</>;
 }

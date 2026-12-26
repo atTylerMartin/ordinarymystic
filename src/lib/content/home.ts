@@ -7,7 +7,7 @@ import { LIVE, LIVE_COPY, RECORDED_COPY, REPORT_2027 } from "@/lib/offerings";
 import { LIVE_SCHEDULING, lengthList, priceFrom } from "@/lib/content/readings";
 
 export const HOME = {
-  // The strip above the hero. It hides itself when REPORT_2027 closes.
+  // The strip above the site nav, on the home page only. It hides itself when REPORT_2027 closes.
   report2027: {
     line: `The 2027 Report: your year in astrology and tarot, written by me. $${REPORT_2027.price}, through ${REPORT_2027.closesLabel}.`,
     cta: "See the report",

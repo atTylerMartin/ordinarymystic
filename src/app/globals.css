@@ -21,6 +21,17 @@
   }
 }
 
+/* While the strip above the nav shows, section jumps stop lower by its height. */
+html:has([data-top-banner]) {
+  scroll-padding-top: 3.5rem;
+}
+
+@media (min-width: 48rem) {
+  html:has([data-top-banner]) {
+    scroll-padding-top: 2.5rem;
+  }
+}
+
 body {
   font-family: var(--font-geist-sans), system-ui, -apple-system,
     BlinkMacSystemFont, "Segoe UI", sans-serif;
