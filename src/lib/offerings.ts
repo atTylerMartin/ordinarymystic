@@ -86,6 +86,15 @@ export const REPORT_2027 = {
   turnaround: "five business days",
 };
 
+// The same report at a thank-you price, for people who helped with Digital
+// Tarot. Sold only at /2027/friends, which Tyler links to by email. Its own
+// Stripe link stops after `spots` sales, on top of REPORT_2027's.
+export const REPORT_2027_FRIENDS = {
+  price: 20.27, // unlisted: kept out of llms.txt on purpose
+  url: "https://buy.stripe.com/4gMcN7cmwdOV5rw7bJ6Zy0W",
+  spots: 10,
+};
+
 export const RECORDED_COPY = {
   kicker: "Start Here",
   title: "Recorded Readings",

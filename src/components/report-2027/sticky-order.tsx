@@ -1,8 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { Price } from "@/components/report-2027/offer";
 import { OrderButton, WhileOpen } from "@/components/report-2027/order-button";
-import { REPORT_2027 as R } from "@/lib/offerings";
 import { cn } from "@/lib/utils";
 
 /** Phones only: a price and button bar between the hero and the final call,
@@ -33,7 +33,9 @@ export function StickyOrder() {
           show ? "translate-y-0" : "translate-y-full",
         )}
       >
-        <p className="font-heading text-2xl font-black text-white">${R.price}</p>
+        <p className="font-heading text-2xl leading-tight font-black text-white">
+          <Price wasClassName="block text-sm font-semibold text-slate-300" />
+        </p>
         <OrderButton onDark className="h-12 flex-1 px-4" />
       </div>
     </WhileOpen>

@@ -1,11 +1,11 @@
 "use client";
 
+import { useOffer } from "@/components/report-2027/offer";
 import { useReportClosed } from "@/components/report-2027/while-open";
 import { TrackedLink } from "@/components/tracked-link";
 import { buttonVariants } from "@/components/button";
 import { CONTACT_EMAIL } from "@/lib/config";
 import { REPORT_PAGE as C } from "@/lib/content/report-2027";
-import { REPORT_2027 as R } from "@/lib/offerings";
 import { cn } from "@/lib/utils";
 
 export { WhileOpen, useReportClosed } from "@/components/report-2027/while-open";
@@ -18,6 +18,7 @@ export function OrderButton({
   onDark?: boolean;
 }) {
   const closed = useReportClosed();
+  const offer = useOffer();
   const look = cn(
     buttonVariants({ size: "lg" }),
     "h-14 px-8 text-base font-semibold",
@@ -39,11 +40,11 @@ export function OrderButton({
   }
 
   const href =
-    R.url || `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(C.name)}`;
+    offer.url || `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(C.name)}`;
   return (
     <TrackedLink
       href={href}
-      event={{ type: "book_click", tier: "report-2027", mode: "report" }}
+      event={{ type: "book_click", tier: offer.tier, mode: "report" }}
       className={look}
     >
       {C.cta}

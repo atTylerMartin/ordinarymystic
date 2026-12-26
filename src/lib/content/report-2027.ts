@@ -6,7 +6,7 @@
 
 import { CONTACT_EMAIL } from "@/lib/config";
 import { priceFrom } from "@/lib/content/readings";
-import { RECORDED, REPORT_2027 as R } from "@/lib/offerings";
+import { RECORDED, REPORT_2027 as R, REPORT_2027_FRIENDS as F } from "@/lib/offerings";
 
 export const REPORT_PAGE = {
   name: "The 2027 report",
@@ -16,7 +16,8 @@ export const REPORT_PAGE = {
   heroNote: `${R.spots} reports, through ${R.closesLabel}. One payment, nothing to cancel.`,
 
   intro:
-    "I'm Tyler, a tarot reader in Tulsa, Oklahoma. I use tarot and astrology to think through real life, and I don't predict the future. If you came here from Digital Tarot, I made that too.",
+    "I'm Tyler, a tarot reader in Tulsa, Oklahoma. I use tarot and astrology to think through real life, and I don't predict the future.",
+  introDigitalTarot: "If you came here from Digital Tarot, I made that too.",
 
   finder: {
     title: "What's your 2027 about?",
@@ -205,6 +206,16 @@ export const REPORT_PAGE = {
     title: "Give your year a place to start",
     body: "Two themes, three cards, and a page or two you can come back to.",
   },
+};
+
+/** /2027/friends: the same page at REPORT_2027_FRIENDS' price. Only these lines
+ * differ, so an edit to REPORT_PAGE reaches both pages. */
+export const REPORT_FRIENDS = {
+  title: "The 2027 Report, for Digital Tarot friends",
+  description: "A thank you price on the 2027 report, for people who helped with Digital Tarot.",
+  thanksTitle: "Thank you for your help with Digital Tarot",
+  thanksBody: `You tried it and took the time to tell me what you thought, and that means a lot to me. As a thank you, your 2027 report is $${F.price}.`,
+  heroNote: `Up to ${F.spots} at this price, through ${R.closesLabel}. One payment, nothing to cancel.`,
 };
 
 export const THANKS_REPORT = {

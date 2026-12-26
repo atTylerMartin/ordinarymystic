@@ -17,7 +17,8 @@ const offerings = fs.readFileSync(offeringsPath, "utf8");
 
 const missing = [];
 
-const prices = [...offerings.matchAll(/price:\s*(\d+)/g)].map((m) => m[1]);
+// A price whose line says "unlisted" belongs to a private page and stays out.
+const prices = [...offerings.matchAll(/price:\s*(\d+)(?!.*unlisted)/g)].map((m) => m[1]);
 const uniquePrices = [...new Set(prices)];
 for (const price of uniquePrices) {
   if (!llms.includes(`$${price}`)) {

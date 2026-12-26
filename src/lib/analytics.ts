@@ -37,7 +37,7 @@ export function currentCampaign(): string {
 }
 
 export function trackBookClick(p: {
-  tier: 15 | 30 | 60 | "report-2027";
+  tier: 15 | 30 | 60 | "report-2027" | "report-2027-friends";
   mode: "recorded" | "live" | "report";
 }): void {
   trackEvent("book_click", { tier: p.tier, mode: p.mode });
