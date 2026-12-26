@@ -9,9 +9,11 @@ import { Container } from "@/components/container";
 import { NewsletterForm } from "@/components/newsletter-form";
 import { CATEGORY_LABELS, GuideMeta } from "@/components/guide-meta";
 import { ArrowLink } from "@/components/page-parts";
+import { WhileOpen } from "@/components/report-2027/order-button";
 import { ReviewsSection } from "@/components/reviews-section";
 import { ScrollOnHash } from "@/components/scroll-on-hash";
 import { ReadingServiceSchema } from "@/components/structured-data";
+import { TrackedLink } from "@/components/tracked-link";
 import { listGuides } from "@/lib/content";
 import { HOME as C } from "@/lib/content/home";
 import { CONTACT_EMAIL, SITE_LIVE_MODE, SOCIALS, TIKTOK_URL } from "@/lib/config";
@@ -64,6 +66,20 @@ export default function Home() {
       <ScrollOnHash hash="#reviews" />
       <ReadingServiceSchema kind="recorded" />
       <ReadingServiceSchema kind="live" />
+
+      {/* 2027 REPORT: a strip that comes down by itself when the sale closes. */}
+      <WhileOpen>
+        <TrackedLink
+          href={C.report2027.href}
+          event={{ type: "link_tap", label: "home-2027" }}
+          className={`${fullBleed} block border-b border-[#d8b26e]/50 bg-[#151326] px-4 py-3 text-center text-sm leading-relaxed text-slate-100 hover:bg-[#1a2742] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#d8b26e]`}
+        >
+          {C.report2027.line}{" "}
+          <span className="whitespace-nowrap font-semibold text-[#d8b26e] underline underline-offset-4">
+            {C.report2027.cta}
+          </span>
+        </TrackedLink>
+      </WhileOpen>
 
       {/* HERO */}
       <section

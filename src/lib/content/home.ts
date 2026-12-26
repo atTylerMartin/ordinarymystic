@@ -3,10 +3,17 @@
 
 import { DIGITAL_TAROT_APP_URL } from "@/lib/config";
 import { NEWSLETTER } from "@/lib/content/newsletter";
-import { LIVE, LIVE_COPY, RECORDED_COPY } from "@/lib/offerings";
+import { LIVE, LIVE_COPY, RECORDED_COPY, REPORT_2027 } from "@/lib/offerings";
 import { LIVE_SCHEDULING, lengthList, priceFrom } from "@/lib/content/readings";
 
 export const HOME = {
+  // The strip above the hero. It hides itself when REPORT_2027 closes.
+  report2027: {
+    line: `The 2027 Report: your year in astrology and tarot, written by me. $${REPORT_2027.price}, through ${REPORT_2027.closesLabel}.`,
+    cta: "See the report",
+    href: "/2027",
+  },
+
   h1: "Ordinary Mystic Readings",
   hero: "Grounded tarot readings with Tyler Martin, recorded for you or live over Zoom.",
   heroPrimary: { href: "/readings/recorded", label: "Book a recorded reading" },
