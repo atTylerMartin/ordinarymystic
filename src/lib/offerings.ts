@@ -78,7 +78,7 @@ export const LIVE: Tier[] = [
 // `closesAt` the page stops selling by itself.
 export const REPORT_2027 = {
   price: 27,
-  url: "",
+  url: "https://buy.stripe.com/00w6oJgCM26d4ns1Rp6Zy0V",
   spots: 20,
   /** Midnight at the end of January 31, 2027, Central time. */
   closesAt: "2027-02-01T06:00:00Z",
