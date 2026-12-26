@@ -70,6 +70,22 @@ export const LIVE: Tier[] = [
   },
 ];
 
+// ─── The 2027 report: /2027 ──────────────────────────────────────────────────
+//
+// A written report, sold through January 31, 2027. The Stripe link comes from
+// `node scripts/stripe-payment-links.mjs --only=report-2027`, which also caps it
+// at `spots` sales. Until `url` is set the button falls back to email. After
+// `closesAt` the page stops selling by itself.
+export const REPORT_2027 = {
+  price: 27,
+  url: "",
+  spots: 20,
+  /** Midnight at the end of January 31, 2027, Central time. */
+  closesAt: "2027-02-01T06:00:00Z",
+  closesLabel: "January 31",
+  turnaround: "five business days",
+};
+
 export const RECORDED_COPY = {
   kicker: "Start Here",
   title: "Recorded Readings",

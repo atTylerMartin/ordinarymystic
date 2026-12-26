@@ -12,7 +12,7 @@
 
 import { getAllToolsSync, listGuides } from "@/lib/content";
 import { priceFrom } from "@/lib/content/readings";
-import { LIVE, RECORDED } from "@/lib/offerings";
+import { LIVE, RECORDED, REPORT_2027 } from "@/lib/offerings";
 
 export type RouteEntry = {
   path: string;
@@ -97,6 +97,17 @@ const staticRoutes: RouteEntry[] = [
     priority: 0.8,
     changeFrequency: "monthly",
     updated: "2026-09-29",
+    parent: "/readings",
+    audience: "clients",
+  },
+  {
+    path: "/2027",
+    label: "The 2027 report",
+    title: "The 2027 Report: Astrology and Tarot for Your Year",
+    description: `A written report on your 2027 for $${REPORT_2027.price}: the astrology of your year, three tarot cards pulled for you, and plain words about what to do with it. By email within ${REPORT_2027.turnaround}.`,
+    priority: 0.9,
+    changeFrequency: "weekly",
+    updated: "2026-12-25",
     parent: "/readings",
     audience: "clients",
   },

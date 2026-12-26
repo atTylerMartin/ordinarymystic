@@ -13,6 +13,9 @@
 //   node scripts/stripe-payment-links.mjs --list         # inventory, changes nothing
 //   node scripts/stripe-payment-links.mjs --set-fields [--dry-run]
 //       # put the question and birth-data custom fields on the six reading links (in place)
+//   node scripts/stripe-payment-links.mjs --only=report-2027 [--dry-run | --test]
+//       # just one tier. This one makes the $27 link for /2027, with its own checkout
+//       # fields and a cap on how many can sell
 //
 // Idempotent: a product is matched by `metadata.om_tier`, so re-running finds
 // what already exists instead of creating duplicates.
@@ -40,6 +43,40 @@ const TIERS = [
   { om_tier: "stream-3card", name: "Live Stream Reading: Three Cards", amount: 300, redirect: `${SITE}/pay?paid=1` },
   { om_tier: "stream-5card", name: "Live Stream Reading: Five Cards", amount: 500,  redirect: `${SITE}/pay?paid=1` },
   { om_tier: "stream-full",  name: "Live Stream Reading: Full Spread", amount: 1500, redirect: `${SITE}/pay?paid=1` },
+  // The written 2027 report, sold on /2027. `limit` matches REPORT_2027.spots in
+  // offerings.ts: Stripe turns the link off after that many sales.
+  {
+    om_tier: "report-2027",
+    name: "The 2027 Report",
+    amount: 2700,
+    redirect: `${SITE}/book/thanks/report`,
+    limit: 20,
+    inactive_message:
+      "The 2027 reports are all taken. Recorded readings are open at ordinarymysticreadings.com/readings/recorded.",
+    fields: [
+      {
+        key: "birth_date",
+        label: { type: "custom", custom: "Birth date, with the year" },
+        type: "text",
+        optional: false,
+        text: { maximum_length: 40 },
+      },
+      {
+        key: "birth_time_place",
+        label: { type: "custom", custom: "Birth time, city, and country, if you know them" },
+        type: "text",
+        optional: true,
+        text: { maximum_length: 255 },
+      },
+      {
+        key: "focus",
+        label: { type: "custom", custom: "An area for the cards (love, work, money, home)" },
+        type: "text",
+        optional: true,
+        text: { maximum_length: 100 },
+      },
+    ],
+  },
 ];
 
 const DESCRIPTIONS = {
@@ -47,6 +84,8 @@ const DESCRIPTIONS = {
     "Prepared privately off camera and delivered as a personalized video walkthrough plus a written synthesis.",
   live: "A live one-on-one reading over Zoom, followed by a written synthesis.",
   stream: "A tarot reading given during a TikTok live stream.",
+  report:
+    "A written report on your 2027, by email as a PDF: the astrology of your year and tarot cards pulled for you.",
 };
 
 // The six Payment Links currently wired into the site, by URL. These are the
@@ -63,6 +102,12 @@ const OLD_LINK_URLS = {
 // ── args ─────────────────────────────────────────────────────────────────────
 
 const args = new Set(process.argv.slice(2));
+const ONLY = process.argv.slice(2).find((a) => a.startsWith("--only="))?.slice("--only=".length);
+if (ONLY && !TIERS.some((t) => t.om_tier === ONLY)) {
+  console.error(`✗ No tier called ${ONLY}.`);
+  process.exit(1);
+}
+const SELECTED = ONLY ? TIERS.filter((t) => t.om_tier === ONLY) : TIERS;
 const DRY_RUN = args.has("--dry-run");
 const TEST_MODE = args.has("--test");
 const DEACTIVATE_OLD = args.has("--deactivate-old");
@@ -187,13 +232,17 @@ const CHECKOUT_FIELDS = [
 
 function dryRun() {
   console.log(`\n${MODE} — nothing will be created.\n`);
-  for (const t of TIERS) {
+  for (const t of SELECTED) {
     console.log(`  ${t.om_tier.padEnd(13)} ${t.name}`);
     console.log(`  ${" ".repeat(13)} $${(t.amount / 100).toFixed(2)} USD one-time`);
     console.log(`  ${" ".repeat(13)} redirect → ${t.redirect}`);
+    if (t.limit) console.log(`  ${" ".repeat(13)} turns off after ${t.limit} sales`);
+    for (const f of t.fields ?? []) {
+      console.log(`  ${" ".repeat(13)} asks for "${f.label.custom}"${f.optional ? "" : " (required)"}`);
+    }
     console.log(`  ${" ".repeat(13)} metadata.om_tier = ${t.om_tier}\n`);
   }
-  const n = TIERS.length;
+  const n = SELECTED.length;
   console.log(`At most ${n} Products, ${n} Prices, ${n} Payment Links; existing ones are reused.`);
   console.log("Would deactivate nothing. Re-run without --dry-run to apply.\n");
 }
@@ -228,7 +277,7 @@ async function apply() {
 
   const results = {};
 
-  for (const t of TIERS) {
+  for (const t of SELECTED) {
     let product = byTier.get(t.om_tier);
     if (product) {
       console.log(`  = product exists  ${t.om_tier}  ${product.id}`);
@@ -271,6 +320,9 @@ async function apply() {
           redirect: { url: t.redirect },
         },
         metadata: { om_tier: t.om_tier },
+        custom_fields: t.fields,
+        restrictions: t.limit ? { completed_sessions: { limit: t.limit } } : undefined,
+        inactive_message: t.inactive_message,
       });
       console.log(`  + link created    ${t.om_tier}  ${link.url}`);
     }
@@ -316,7 +368,7 @@ async function deactivateOld() {
 }
 
 async function setFields() {
-  const targets = TIERS.filter((t) => !t.om_tier.startsWith("stream-"));
+  const targets = TIERS.filter((t) => /^(recorded|live)-/.test(t.om_tier));
   console.log(`\n${MODE}: custom fields on ${targets.length} reading links.\n`);
   for (const f of CHECKOUT_FIELDS) {
     console.log(`  field ${f.key.padEnd(11)} ${f.optional ? "optional" : "required"}  "${f.label.custom}"`);

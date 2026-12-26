@@ -36,7 +36,10 @@ export function currentCampaign(): string {
   return (fromUrl || readAttribution()?.utm_campaign || "").slice(0, 100);
 }
 
-export function trackBookClick(p: { tier: 15 | 30 | 60; mode: "recorded" | "live" }): void {
+export function trackBookClick(p: {
+  tier: 15 | 30 | 60 | "report-2027";
+  mode: "recorded" | "live" | "report";
+}): void {
   trackEvent("book_click", { tier: p.tier, mode: p.mode });
 }
 

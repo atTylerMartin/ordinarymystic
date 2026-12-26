@@ -1,7 +1,7 @@
 ---
 title: "Why Birth Time Matters in Astrology"
 date: "2026-01-28"
-updated: "2026-04-20"
+updated: "2026-12-25"
 description: "An accurate birth time changes everything in a chart reading. Learn why your rising sign, house placements, and timing techniques all depend on it."
 category: "astrology"
 tags:
@@ -133,8 +133,10 @@ A birth chart built on inaccurate data isn't your chart. It's a rough approximat
 
 My client in England didn't receive a bad reading because I was careless. She received a bad reading because I was accurately reading the wrong chart. The techniques were sound. The input data was wrong. Garbage in, garbage out, and in astrology, that garbage comes dressed up in symbolism that's convincing enough to make it hard to notice.
 
-The reason I require a verified birth time for every reading I do isn't bureaucratic. It's because a reading built on estimated data gives you generic information. And you can get generic information from a sun sign column for free.
+The reason I ask for a verified birth time before I read a chart isn't bureaucratic. It's because a chart built on estimated data gives you generic information. And you can get generic information from a sun sign column for free.
 
 You deserve a reading that maps *your* actual life. That starts with getting the coordinates right.
+
+If you can't find your time, some techniques only need your birthday. [The 2027 report](/2027), on sale through January 31, 2027, uses one of them, and it leaves out the part that depends on a birth time.
 
 If you have your birth data verified and you're ready for a reading that goes deeper than your Sun sign, [I'd be glad to take a look](/book).

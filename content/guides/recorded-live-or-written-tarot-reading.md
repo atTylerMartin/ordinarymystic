@@ -1,7 +1,7 @@
 ---
 title: "Recorded, Live, or Written: Which Reading to Book"
 date: "2026-10-07"
-updated: "2026-10-07"
+updated: "2026-12-25"
 description: "Book recorded for time and a replay, live to talk it through as the cards come out. Written is what you keep. How the three formats compare."
 category: "tarot"
 wing: guides
@@ -17,7 +17,7 @@ faq:
   - question: "Is a recorded reading a cheaper version of a live one?"
     answer: "No. A recorded reading is its own format. Its advantage is time: I work through the spread privately, with no one waiting, and you get a walkthrough you can replay. Live costs more for the same length because you get real-time access and can steer the reading."
   - question: "Do you sell written-only or email-only readings?"
-    answer: "No. Every recorded and live reading I do comes with a written synthesis, but I don't sell the written part on its own. If text is all you want, other readers sell that, and it is a legitimate format."
+    answer: "One, for a limited time: the 2027 report, a written look at your year with astrology and tarot, on sale through January 31, 2027. Otherwise no. Every recorded and live reading comes with a written synthesis, but I don't sell that part on its own."
   - question: "Can I ask follow-up questions after a recorded reading?"
     answer: "The reading answers the question you gave at checkout, and I ask by email beforehand if anything is unclear. If you know you will want to react and dig in as the cards come out, a live reading is the better fit."
   - question: "Do I need to be on camera for a live reading?"
@@ -30,7 +30,7 @@ sources:
   - "Example of a written-only reading sold elsewhere, mini tarot reading delivered by email after a form: https://payhip.com/b/CRHWc"
 ---
 
-Book a recorded reading if you want a reading prepared carefully and something you can replay. Book a live reading if you want to talk it through as the cards come out. Written is the part you keep: every reading I do ends with a written synthesis, but I don't sell a text-only reading on its own.
+Book a recorded reading if you want a reading prepared carefully and something you can replay. Book a live reading if you want to talk it through as the cards come out. Written is the part you keep: every recorded and live reading I do ends with a written synthesis. The one thing I sell in writing only is [the 2027 report](/2027), a short look at your whole year, through January 31, 2027.
 
 ## What are the three formats, in plain terms?
 
@@ -38,7 +38,7 @@ A **recorded reading** is one I prepare privately, off camera, for a question yo
 
 A **live reading** is a one-on-one session over Zoom. The cards come out while you watch, and you can ask, interrupt and steer as we go. A written synthesis follows.
 
-A **written reading** usually means a reading delivered as text only: a PDF or an email with the cards drawn and an interpretation. Plenty of readers sell exactly that ([one example](https://payhip.com/b/q2Ubd), [another](https://payhip.com/b/CRHWc)), and Etsy's rules explicitly count the text of a reading as a valid deliverable for a tarot listing. On this site, written is not a separate product. It is the synthesis that comes with every recorded and every live reading.
+A **written reading** usually means a reading delivered as text only: a PDF or an email with the cards drawn and an interpretation. Plenty of readers sell exactly that ([one example](https://payhip.com/b/q2Ubd), [another](https://payhip.com/b/CRHWc)), and Etsy's rules explicitly count the text of a reading as a valid deliverable for a tarot listing. On this site, written usually means the synthesis that comes with every recorded and every live reading. The exception is [the 2027 report](/2027).
 
 None of the three is the budget option. They do different jobs.
 
@@ -66,7 +66,7 @@ The trade-off: it happens at a set time, it asks you to be present and talking, 
 
 ## What about a written reading?
 
-Here is the plain version. I don't sell a written-only reading, and I am not going to pretend the synthesis is one.
+Here is the plain version. I don't answer a single question in writing only, and I am not going to pretend the synthesis does that. [The 2027 report](/2027) is a different thing: a written look at your whole year, with astrology and tarot, on sale through January 31, 2027.
 
 The written synthesis is the part of every reading you keep. It is short enough to re-read in a few minutes and specific enough to be useful when the situation shifts. But it is a summary of a reading you have already seen or taken part in. In a recorded reading, the video shows you the spread and how I got from the cards to what I say. In a live one, you were there for it. The synthesis sits on top of that.
 
@@ -83,7 +83,7 @@ It is also worth knowing how the big psychic platforms work. Services like Keen 
 | When | Within three business days of your question | At a time we agree, set by email within two business days | Depends on the reader |
 | Can you steer it | Through your question and any context you send | Yes, as it happens | Usually not |
 | Can you replay it | Yes, as often as you like | The synthesis, not the session | Yes |
-| Offered here | Yes | Yes | No, only as the synthesis inside the other two |
+| Offered here | Yes | Yes | Only [the 2027 report](/2027), through January 31, 2027 |
 
 ## Which one should you book?
 
@@ -94,7 +94,7 @@ A short decision list:
 - **Your question is tangled and you are not sure how to frame it.** Live, so we can untangle it together. Or read [asking a question the cards can answer](/guides/asking-a-question-the-cards-can-answer) first and send a sharper question for a recorded reading.
 - **Your schedule makes a fixed appointment hard.** Recorded. You watch it whenever suits you.
 - **You want to see the cards and hear the reasoning, not just the conclusion.** Either recorded or live; both show you the spread.
-- **You only want text, and video or a call is not for you.** I am not the right reader for that. Look for someone who sells written readings well.
+- **You only want text, and video or a call is not for you.** For your year as a whole, there is [the 2027 report](/2027) through January 31, 2027. For one question, look for someone who sells written readings well.
 - **You want someone who already knows your situation checking in regularly.** Ask about [ongoing readings](/readings/live#ongoing).
 
 If you are torn between recorded and live, ask yourself one thing: do you want time with the reading, or time with the reader?
