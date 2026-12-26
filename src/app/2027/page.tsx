@@ -8,6 +8,7 @@ import { OrderButton, WhileOpen } from "@/components/report-2027/order-button";
 import { ReportMock } from "@/components/report-2027/report-mock";
 import { StickyOrder } from "@/components/report-2027/sticky-order";
 import { ThemeFinder } from "@/components/report-2027/theme-finder";
+import { YearWheel } from "@/components/report-2027/year-wheel";
 import { Stars } from "@/components/stars";
 import { BreadcrumbSchema } from "@/components/structured-data";
 import { REPORT_PAGE as C } from "@/lib/content/report-2027";
@@ -162,10 +163,10 @@ export default function Report2027Page() {
           </div>
           <div>
             <Image
-              src="/images/2027/deck.jpg"
-              alt="Tyler's tarot deck on his reading cloth, seen from above"
-              width={1000}
-              height={657}
+              src="/images/2027/table.jpg"
+              alt="Tyler's tarot deck on his reading cloth"
+              width={1020}
+              height={680}
               className="w-full rounded-2xl object-cover"
             />
             <p className="mt-5 text-base leading-relaxed text-slate-700">{C.fit.no}</p>
@@ -184,6 +185,7 @@ export default function Report2027Page() {
             {C.method.body.map((p) => (
               <p key={p} className="mt-5 text-lg leading-relaxed text-slate-200">{p}</p>
             ))}
+            <YearWheel lit={[9, 10]} className="mt-10 hidden max-w-[17rem] lg:block" />
           </div>
           <div>
             <ol className="relative space-y-8 border-l border-[#d8b26e]/60 pl-7">

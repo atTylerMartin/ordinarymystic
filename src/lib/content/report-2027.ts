@@ -4,6 +4,7 @@
 // Tyler writes every report. Part one is one piece per rising sign, shared by
 // everyone with that sign, and the page says so. Keep it that way.
 
+import { CONTACT_EMAIL } from "@/lib/config";
 import { priceFrom } from "@/lib/content/readings";
 import { RECORDED, REPORT_2027 as R } from "@/lib/offerings";
 
@@ -185,7 +186,7 @@ export const REPORT_PAGE = {
     {
       id: "refund",
       question: "Can I get a refund?",
-      answer: "Yes, in full, any time before I start writing. Reply to your receipt and tell me.",
+      answer: `Yes, in full, any time before I start writing. Email me at ${CONTACT_EMAIL}.`,
     },
   ],
 
