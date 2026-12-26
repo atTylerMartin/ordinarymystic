@@ -95,10 +95,10 @@ export default function Report2027Page() {
         <div className="mx-auto flex max-w-3xl items-start gap-4 sm:items-center sm:gap-6">
           <Image
             src="/images/2027/tyler.jpg"
-            alt="Tyler Martin in the middle of a reading"
-            width={600}
-            height={600}
-            className="h-20 w-20 shrink-0 rounded-full object-cover sm:h-24 sm:w-24"
+            alt="Tyler Martin smiling in downtown Tulsa"
+            width={640}
+            height={640}
+            className="h-24 w-24 shrink-0 rounded-full object-cover sm:h-32 sm:w-32"
           />
           <p className="text-base leading-relaxed text-slate-700 sm:text-lg">{C.intro}</p>
         </div>
