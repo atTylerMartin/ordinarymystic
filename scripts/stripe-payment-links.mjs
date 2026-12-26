@@ -55,18 +55,18 @@ const TIERS = [
       "The 2027 reports are all taken. Recorded readings are open at ordinarymysticreadings.com/readings/recorded.",
     fields: [
       {
-        key: "birth_date",
-        label: { type: "custom", custom: "Birth date, with the year" },
+        key: "birth_date_time",
+        label: { type: "custom", custom: 'Birth date with year, and time (or "don\'t know")' },
         type: "text",
         optional: false,
-        text: { maximum_length: 40 },
+        text: { maximum_length: 150 },
       },
       {
-        key: "birth_time_place",
-        label: { type: "custom", custom: "Birth time, city, and country, if you know them" },
+        key: "birth_place",
+        label: { type: "custom", custom: "Birth city, state, and country" },
         type: "text",
-        optional: true,
-        text: { maximum_length: 255 },
+        optional: false,
+        text: { maximum_length: 150 },
       },
       {
         key: "focus",

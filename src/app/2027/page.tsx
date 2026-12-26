@@ -278,7 +278,12 @@ export default function Report2027Page() {
                 ))}
               </ul>
             </WhileOpen>
-            <OrderButton className="mt-6 w-full" />
+            <WhileOpen>
+              <p className="mt-5 rounded-xl bg-[#eef1f5] p-4 text-sm leading-relaxed text-slate-700">
+                {C.offer.noTime}
+              </p>
+            </WhileOpen>
+            <OrderButton className="mt-5 w-full" />
             <WhileOpen>
               <p className="mt-4 text-sm leading-relaxed text-slate-600">
                 {C.offer.refund} {C.offer.pay}{" "}

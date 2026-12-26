@@ -121,7 +121,7 @@ export const REPORT_PAGE = {
     steps: [
       {
         title: "Order and send your birthday",
-        body: "Checkout asks for your birth date, plus your birth time and city if you know them. You can also name one area for the cards, like love, work, money, or home.",
+        body: "Checkout asks for your birth date with the year, your birth time, and your birthplace. If you don't know the time, write \"don't know\". You can also name one area for the cards, like love, work, money, or home.",
       },
       {
         title: "I pull your cards and write",
@@ -141,6 +141,8 @@ export const REPORT_PAGE = {
       "Both themes of your year",
       "A photo of your spread",
     ],
+    noTime:
+      "No birth time? Write \"don't know\" at checkout. It changes what you get, to five cards and both themes of your year, and you still get everything I can write from your birth date.",
     refund: "Full refund any time before I start writing.",
     pay: "Secure checkout with Stripe.",
     closed: "The 2027 report is closed. Recorded readings are open all year.",
@@ -167,10 +169,16 @@ export const REPORT_PAGE = {
         "Part two is. Part one is written for your rising sign, and other people with that sign get it too.",
     },
     {
+      id: "no-time",
+      question: "What if I don't know my birth time?",
+      answer:
+        "Write \"don't know\" where checkout asks for it. It changes what you get: five cards in place of three, plus both themes of your year, all of it written for you. The rising sign part is the one thing I leave out, because it depends on the time.",
+    },
+    {
       id: "rough-time",
       question: "What if I only know roughly when I was born?",
       answer:
-        "Send it, and tell me how rough it is. This report needs your rising sign and not the exact degree, so a close time often settles it. If yours could be either of two signs, I'll email you before I write.",
+        "Put it in at checkout, and tell me how rough it is. This report needs your rising sign and not the exact degree, so a close time often settles it. If yours could be either of two signs, I'll email you before I write.",
     },
     {
       id: "january",
@@ -198,11 +206,11 @@ export const REPORT_PAGE = {
 
 export const THANKS_REPORT = {
   title: "Thank you. Your 2027 report is on my list.",
-  have: `If you gave me your birth date at checkout, I have what I need. Your report arrives by email as a PDF within ${R.turnaround}.`,
+  have: `I have your birth details from checkout, so there's nothing else you need to do. Your report arrives by email as a PDF within ${R.turnaround}.`,
   missing:
-    "Left something out, or want to add your birth time, your birth city, or an area for the cards? Use the button below. If your birth date is missing, the clock starts when it arrives.",
-  mailtoLabel: "Email me your details",
-  mailtoSubject: "Details for my 2027 report",
+    "Need to fix a birth detail, send a birth time you've tracked down, or change the area for your cards? Use the button below before I start writing.",
+  mailtoLabel: "Email me",
+  mailtoSubject: "My 2027 report",
   mailtoBody:
-    "Birth date (with the year):\n\nBirth time, if I know it:\n\nBirth city and country:\n\nOne area for the cards (love, work, money, home), if I have one:\n",
+    "The email I ordered with:\n\nA birth detail to add or fix:\n\nOne area for the cards (love, work, money, home), if I want to change it:\n",
 };
