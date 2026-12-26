@@ -85,7 +85,7 @@ export const REPORT_PAGE = {
       },
       {
         when: "Now",
-        what: "Astrologers still teach it. I learned it from Kelly Surtees's recorded classes on annual profections and solar returns. In 2026 I also did part of the first-year course in ancient astrology at Nightlight Astrology, taught by Adam Elenbaas.",
+        what: "Astrologers still teach it. I learned it from Kelly Surtees's classes on annual profections and solar returns. In 2026, I also began my formal education in ancient astrology at Nightlight Astrology, taught by Adam Elenbaas.",
       },
     ],
     close:
