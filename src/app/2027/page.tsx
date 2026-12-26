@@ -149,7 +149,7 @@ export default function Report2027Page() {
 
       {/* WHO IT IS FOR */}
       <Band bg="#ffffff">
-        <div className="grid gap-8 md:grid-cols-2 md:gap-14">
+        <div className="grid gap-8 md:grid-cols-[5fr_6fr] md:gap-14">
           <div>
             <H2>{C.fit.title}</H2>
             <ul className="mt-6 space-y-4">
@@ -163,12 +163,13 @@ export default function Report2027Page() {
           </div>
           <div>
             <Image
-              src="/images/2027/table.jpg"
-              alt="Tyler's tarot deck on his reading cloth"
-              width={1020}
-              height={680}
+              src="/images/2027/reading.jpg"
+              alt="Tyler holding up a tarot card at an in-person reading, with two guests across the table"
+              width={1136}
+              height={852}
               className="w-full rounded-2xl object-cover"
             />
+            <p className="mt-2 text-sm text-slate-600">{C.fit.caption}</p>
             <p className="mt-5 text-base leading-relaxed text-slate-700">{C.fit.no}</p>
             <p className="mt-3">
               <ArrowLink href={C.fit.link.href}>{C.fit.link.label}</ArrowLink>

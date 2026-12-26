@@ -63,6 +63,7 @@ export const REPORT_PAGE = {
       "You'd take a good question over a big promise.",
       "You'd rather read something twice than sit on a call.",
     ],
+    caption: "Me at an in-person reading. The report is in writing.",
     no: "If you want someone to tell you what's going to happen, I'm not your reader. And if you have one pressing question, a recorded reading will do more for you.",
     link: { href: "/readings/recorded", label: `Recorded readings, from ${priceFrom(RECORDED)}` },
   },
