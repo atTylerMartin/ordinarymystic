@@ -77,14 +77,7 @@ export function ReportPage({ thanks }: { thanks?: { title: string; body: string 
               {C.h1}
             </h1>
             <p className="mt-5 max-w-xl text-lg leading-relaxed text-slate-200">{C.lede}</p>
-            <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-4">
-              <OrderButton onDark className="w-full sm:w-auto" />
-              <WhileOpen>
-                <p className="font-heading text-3xl font-black text-white">
-                  <Price wasClassName="mr-1 text-2xl font-semibold text-slate-300" />
-                </p>
-              </WhileOpen>
-            </div>
+            <OrderButton onDark className="mt-7 w-full sm:w-auto" />
             <p className="mt-4 text-sm text-slate-300">
               <WhileOpen fallback={C.offer.closed}><OfferNote /></WhileOpen>
             </p>
@@ -268,13 +261,17 @@ export function ReportPage({ thanks }: { thanks?: { title: string; body: string 
           </div>
           <div
             data-order-spot
-            className="rounded-2xl border-2 border-[#213752] bg-white p-6 shadow-lg sm:p-8"
+            className="rounded-2xl border-2 border-[#213752] bg-white p-4 shadow-lg min-[360px]:p-6 sm:p-8"
           >
-            <p className="text-lg font-semibold text-slate-900">{C.name}</p>
+            <div className="flex items-baseline justify-between gap-3 text-slate-900">
+              <p className="text-base font-semibold sm:text-lg">{C.name}</p>
+              <WhileOpen>
+                <p className="shrink-0 font-heading text-xl font-black tracking-tight sm:text-2xl">
+                  <Price wasClassName="font-semibold text-slate-500" />
+                </p>
+              </WhileOpen>
+            </div>
             <WhileOpen fallback={<p className="mt-3 text-base text-slate-700">{C.offer.closed}</p>}>
-              <p className="mt-1 font-heading text-5xl font-black tracking-tight text-slate-900">
-                <Price wasClassName="mr-1 text-3xl font-semibold text-slate-500" />
-              </p>
               <ul className="mt-5 space-y-2.5">
                 {C.offer.items.map((item) => (
                   <li key={item} className="flex gap-3 text-base text-slate-700">
@@ -331,7 +328,7 @@ export function ReportPage({ thanks }: { thanks?: { title: string; body: string 
           <OrderButton onDark className="mt-8 w-full sm:w-auto" />
           <p className="mt-4 text-sm text-slate-300">
             <WhileOpen fallback={C.offer.closed}>
-              <Price />. <OfferNote />
+              <OfferNote />
             </WhileOpen>
           </p>
         </div>

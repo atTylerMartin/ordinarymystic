@@ -21,7 +21,7 @@ export function OrderButton({
   const offer = useOffer();
   const look = cn(
     buttonVariants({ size: "lg" }),
-    "h-14 px-8 text-base font-semibold",
+    "h-14 px-3 text-[15px] font-semibold whitespace-nowrap min-[360px]:text-base sm:px-8",
     onDark &&
       "bg-white text-[#151326] hover:bg-slate-100 focus-visible:ring-white focus-visible:ring-offset-[#151326]",
     className,
@@ -47,7 +47,7 @@ export function OrderButton({
       event={{ type: "book_click", tier: offer.tier, mode: "report" }}
       className={look}
     >
-      {C.cta}
+      {`${C.cta} for $${offer.price}`}
     </TrackedLink>
   );
 }

@@ -40,6 +40,14 @@ export function Price({ wasClassName }: { wasClassName?: string }) {
   );
 }
 
+/** The line under an order button. The button states the price, so this only
+ * repeats it when there is a regular price to cross out. */
 export function OfferNote() {
-  return <>{useOffer().note}</>;
+  const { was, note } = useOffer();
+  return (
+    <>
+      {was ? <><Price />. </> : null}
+      {note}
+    </>
+  );
 }
