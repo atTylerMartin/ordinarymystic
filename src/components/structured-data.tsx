@@ -8,6 +8,8 @@ import { FAQ_ITEMS } from "@/lib/content/faq";
 export const ORG_ID = `${SITE_URL}/#organization`;
 export const WEBSITE_ID = `${SITE_URL}/#website`;
 export const PERSON_ID = `${SITE_URL}/about#tyler-martin`;
+/** When /astrology/2027 went live. */
+const YEAR_AHEAD_PUBLISHED = "2026-12-30";
 export const TULSA_ID = "https://tulsatarotreader.com/#business";
 
 const socialsList = Object.values(SOCIALS).filter((url) => url.length > 0);
@@ -190,6 +192,46 @@ export function ArticleSchema({ guide }: { guide: Guide }) {
         image: `${SITE_URL}${fm.image ?? OG_DEFAULT.url}`,
         keywords: keywords.length ? keywords.join(", ") : undefined,
         articleSection: fm.category,
+      }}
+    />
+  );
+}
+
+/** The 2027 guide and the video on it. The guide is a page of its own and not markdown, so
+ * it can't use ArticleSchema. */
+export function YearAheadSchema() {
+  const route = getRoute("/astrology/2027");
+  const url = `${SITE_URL}${route.path}`;
+  return (
+    <JsonLd
+      data={{
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Article",
+            "@id": `${url}#article`,
+            headline: route.title,
+            description: route.description,
+            datePublished: YEAR_AHEAD_PUBLISHED,
+            dateModified: route.updated,
+            author: { "@id": PERSON_ID },
+            publisher: { "@id": ORG_ID },
+            mainEntityOfPage: url,
+            image: `${SITE_URL}/images/astrology/2027-og.png`,
+            video: { "@id": `${url}#video` },
+          },
+          {
+            "@type": "VideoObject",
+            "@id": `${url}#video`,
+            name: "The planets in 2027, in five acts",
+            description:
+              "An animated look at where the planets go in 2027: the retrogrades, the eclipses, and the big meetings, told as a story, with music and the words on screen.",
+            thumbnailUrl: `${SITE_URL}/images/2027/planets-video.webp`,
+            contentUrl: `${SITE_URL}/videos/planets-2027.mp4`,
+            uploadDate: `${YEAR_AHEAD_PUBLISHED}T12:00:00-06:00`,
+            duration: "PT5M50S",
+          },
+        ],
       }}
     />
   );

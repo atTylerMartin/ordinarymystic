@@ -244,6 +244,19 @@ first. Implementing sessions start here. Nothing personal or financial goes in t
   (`git show origin/main:src/content/blog/<slug>.md`); `main` is source
   material only and never merges.
 
+## The 2027 guide (/astrology/2027)
+
+- **The free guide, built for search.** `/2027` is the report's sales page; don't blend them.
+  `/planets` redirects here (`vercel.json`) because it's easy to say in a video.
+- **Copy** is in `src/lib/content/year-ahead-2027.ts`. After changing a date, run
+  `npm run check:year-ahead`. The story's scenes are in `src/lib/planets-2027/scenes.ts` and
+  match the words on screen in `public/videos/planets-2027.mp4`, so change both or neither.
+- **The report offers** (`ReportOffer`, `ClosingOffer`) sit in `WhileOpen`, so they take
+  themselves down after `REPORT_2027.closesAt`. The page has to read well without them.
+- **The wheel can go on other pages**: see the head comment of
+  `src/components/year-ahead/controller.js`. Its positions run from mid November 2026 to
+  early January 2028.
+
 ## Long-term plan
 
 See [`plans/product-roadmap.md`](plans/product-roadmap.md) for the multi-phase

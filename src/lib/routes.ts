@@ -112,6 +112,21 @@ const staticRoutes: RouteEntry[] = [
     audience: "clients",
   },
   {
+    path: "/astrology/2027",
+    label: "2027",
+    title: "2027 Year Ahead: Astrology, Key Dates, and Rising Signs",
+    description:
+      "A friendly 2027 year ahead: every retrograde, eclipse, and big transit, all 12 rising signs, and a wheel that shows where the planets are on any day.",
+    priority: 0.9,
+    changeFrequency: "weekly",
+    updated: "2026-12-30",
+    // The free guide; /2027 is the report's sales page. The parent becomes "/astrology" once
+    // that page is registered here (getRoute throws on a parent that isn't).
+    parent: "/",
+    absoluteTitle: true,
+    audience: "all",
+  },
+  {
     path: "/faq",
     label: "FAQ",
     title: "Frequently Asked Questions",

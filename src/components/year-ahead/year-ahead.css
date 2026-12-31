@@ -1,0 +1,306 @@
+/* The wheel, its controls, the sign chart, and the date list on /astrology/2027.
+   Everything is scoped to .ya. The parts built by controller.js are styled here too. */
+
+/* Twelve zodiac glyphs from Noto Sans Symbols (SIL Open Font License), for the wheel's ring. */
+@font-face {
+  font-family: OMZodiac;
+  font-weight: 500;
+  font-display: swap;
+  src: url("/fonts/om-zodiac.woff2") format("woff2");
+}
+
+.ya {
+  --deep: #151326;
+  --night: #1a2742;
+  --plum: #2d2a4a;
+  --gold: #d8b26e;
+  --soft: #d5deea;
+  --line: rgba(159, 179, 214, 0.24);
+}
+.ya [hidden] {
+  display: none !important;
+}
+
+/* Buttons on the dark sections */
+.ya .dk button {
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  background: rgba(45, 42, 74, 0.7);
+  color: #fff;
+  font-weight: 500;
+  cursor: pointer;
+}
+.ya .dk button:hover {
+  border-color: var(--gold);
+}
+.ya .dk button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.ya .dk button[aria-pressed="true"] {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: var(--deep);
+}
+.ya .dk :focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 2px;
+}
+.ya .dk button.play {
+  min-width: 96px;
+  border-color: #fff;
+  background: #fff;
+  color: var(--deep);
+  font-weight: 600;
+}
+.ya .dk select,
+.ya .dk input[type="date"] {
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  background: var(--plum);
+  color: #fff;
+  color-scheme: dark;
+  font-size: 16px;
+}
+
+/* The wheel and its slider */
+.ya .wheel {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  touch-action: pan-y;
+  cursor: pointer;
+}
+.ya .scrub {
+  position: relative;
+  padding-top: 16px;
+}
+.ya .scrub input {
+  appearance: none;
+  display: block;
+  width: 100%;
+  height: 44px;
+  margin: 0;
+  background: none;
+  cursor: pointer;
+}
+.ya .scrub input::-webkit-slider-runnable-track {
+  height: 8px;
+  border-radius: 4px;
+  background: linear-gradient(90deg, var(--gold) var(--p, 0%), rgba(226, 232, 240, 0.2) var(--p, 0%));
+}
+.ya .scrub input::-moz-range-track {
+  height: 8px;
+  border-radius: 4px;
+  background: rgba(226, 232, 240, 0.2);
+}
+.ya .scrub input::-moz-range-progress {
+  height: 8px;
+  border-radius: 4px;
+  background: var(--gold);
+}
+.ya .scrub input::-webkit-slider-thumb {
+  appearance: none;
+  width: 28px;
+  height: 28px;
+  margin-top: -10px;
+  border: 4px solid var(--gold);
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+}
+.ya .scrub input::-moz-range-thumb {
+  width: 22px;
+  height: 22px;
+  border: 4px solid var(--gold);
+  border-radius: 50%;
+  background: #fff;
+}
+.ya .dots {
+  position: absolute;
+  top: 4px;
+  right: 14px;
+  left: 14px;
+  height: 12px;
+  pointer-events: none;
+}
+.ya .dots i {
+  position: absolute;
+  top: 0;
+  width: 8px;
+  height: 8px;
+  margin-left: -4px;
+  border-radius: 50%;
+  background: var(--gold);
+  opacity: 0.75;
+}
+.ya .dots i.on {
+  background: #fff;
+  opacity: 1;
+  transform: scale(1.5);
+}
+
+/* Where everybody is */
+.ya .now b {
+  color: #fff;
+  font-weight: 600;
+}
+.ya .dk .positions button {
+  display: grid;
+  grid-template-columns: 16px minmax(0, 1fr);
+  gap: 0 10px;
+  align-items: center;
+  width: 100%;
+  min-height: 58px;
+  padding: 6px 4px;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  background: none;
+  font-weight: 400;
+  line-height: 1.3;
+  text-align: left;
+}
+.ya .dk .positions button[aria-pressed="true"] {
+  background: rgba(216, 178, 110, 0.16);
+  color: #fff;
+}
+.ya .positions i {
+  grid-row: 1 / 3;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+}
+.ya .positions b {
+  font-weight: 600;
+}
+.ya .positions span {
+  grid-column: 2;
+  color: var(--soft);
+  font-size: 14px;
+}
+.ya .positions em {
+  color: #ffd9a0;
+  font-style: normal;
+}
+
+/* Who's in which sign */
+.ya .bars {
+  position: relative;
+  display: grid;
+  gap: 7px;
+  width: max(100%, 980px);
+  cursor: pointer;
+}
+.ya .bar {
+  display: grid;
+  grid-template-columns: 78px minmax(0, 1fr);
+  align-items: center;
+}
+.ya .bar > b {
+  position: sticky;
+  left: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  align-self: stretch;
+  background: var(--night);
+  box-shadow: -20px 0 0 1px var(--night), 0 0 0 1px var(--night);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 600;
+}
+.ya .lane {
+  position: relative;
+  height: 36px;
+}
+.ya .lane s {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  overflow: hidden;
+  padding-left: 6px;
+  border-right: 2px solid var(--night);
+  border-radius: 6px;
+  color: var(--deep);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 36px;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.ya .lane u {
+  position: absolute;
+  bottom: 0;
+  height: 9px;
+  background: repeating-linear-gradient(115deg, #151326 0 3px, rgba(255, 255, 255, 0.75) 3px 6px);
+  pointer-events: none;
+}
+.ya .months-row .lane {
+  height: 20px;
+  font-size: 13px;
+}
+.ya .months-row span {
+  position: absolute;
+}
+.ya .playhead {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  z-index: 1;
+  width: 2px;
+  background: #fff;
+  pointer-events: none;
+}
+
+/* Every date */
+.ya .list section {
+  break-inside: avoid;
+  padding-top: 18px;
+}
+.ya .list h4 {
+  padding-bottom: 4px;
+  color: var(--gold);
+  font-family: var(--font-montserrat), sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+}
+.ya .dk .list button {
+  display: grid;
+  grid-template-columns: 62px minmax(0, 1fr);
+  gap: 10px;
+  align-items: center;
+  width: 100%;
+  padding: 6px 0;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  background: none;
+  text-align: left;
+}
+.ya .list button > span:first-child {
+  color: var(--soft);
+  font-weight: 400;
+}
+.ya .list b {
+  font-weight: 600;
+}
+.ya .list button.big b {
+  color: var(--gold);
+}
+.ya .list small {
+  display: block;
+  color: var(--soft);
+  font-size: 14px;
+  font-weight: 400;
+}
+@media (min-width: 900px) {
+  .ya .list {
+    columns: 3;
+    column-gap: 36px;
+  }
+}

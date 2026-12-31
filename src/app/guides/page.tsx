@@ -38,6 +38,18 @@ export default function GuidesIndexPage() {
         </p>
       </header>
 
+      <Link href="/astrology/2027" className="group block">
+        <div className="rounded-2xl bg-gradient-to-br from-[#151326] to-[#213752] p-6 text-white sm:p-8">
+          <h2 className="font-heading text-2xl font-black tracking-tight underline-offset-4 group-hover:underline">
+            Your 2027 year ahead
+          </h2>
+          <p className="mt-2 max-w-2xl text-base leading-relaxed text-slate-200">
+            Every retrograde and eclipse, all twelve rising signs, a short video, and a wheel that
+            shows where the planets are on any day of the year.
+          </p>
+        </div>
+      </Link>
+
       {groups.map((group) => (
         <section key={group.heading} className="space-y-4">
           <h2 className="font-heading text-xl font-bold tracking-tight text-slate-900">

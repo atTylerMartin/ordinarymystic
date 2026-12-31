@@ -48,6 +48,7 @@ export const FOOTER_COLUMNS: { heading: string; links: NavLink[] }[] = [
     links: [
       { href: "/about", label: "About" },
       { href: "/guides", label: "Guides" },
+      { href: "/astrology/2027", label: "2027 year ahead" },
       { href: "/tools", label: "Tools" },
       { href: "/newsletter", label: "Newsletter" },
       {
