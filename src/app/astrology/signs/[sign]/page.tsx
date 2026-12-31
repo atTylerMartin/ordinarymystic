@@ -162,7 +162,9 @@ export default async function SignPage({ params }: { params: Promise<Params> }) 
             <p className="mt-2 max-w-2xl text-sm leading-relaxed text-slate-700">{fm.inShort}</p>
           </div>
         </header>
-        <Html md={intro} />
+        <div className="mt-6">
+          <Html md={intro} />
+        </div>
         <nav aria-label="On this page" className="mt-5 flex flex-wrap gap-2 text-sm">
           {[
             ["#what-it-means", `What ${s.modality} ${s.element} means`],
@@ -235,7 +237,7 @@ export default async function SignPage({ params }: { params: Promise<Params> }) 
         rule signs here. If that&apos;s new to you, start with{" "}
         <Link href="/guides/how-to-read-a-birth-chart" className="font-medium underline underline-offset-4">how to read a birth chart</Link>{" "}
         or <Link href="/guides/what-modalities-mean" className="font-medium underline underline-offset-4">what the modalities mean</Link>,
-        and then look up {withArticle(s.name)} placement in your own chart. Every date is in Central time, and I calculate them myself.
+        and then look up {withArticle(s.name)} placement in your own chart. Every date is in Central time.
       </p>
       <SignPager index={i} />
       <AuthorBox />

@@ -3,7 +3,6 @@ import Link from "next/link";
 import { FAMOUS, type Famous } from "@/data/astrology/famous";
 import type { KeyDate } from "@/lib/astrology/content";
 import { clockTime, houseOf, ordinal, shortDate, SIGNS } from "@/lib/astrology/signs";
-import { HOUSE_THEMES } from "@/lib/year-theme";
 import { buttonVariants } from "@/components/button";
 import { TrackedLink } from "@/components/tracked-link";
 import { WhileOpen } from "@/components/report-2027/while-open";
@@ -84,14 +83,17 @@ export function RisingList({ signIndex, text, idPrefix }: { signIndex: number; t
     <div className="grid gap-3 md:grid-cols-2">
       {SIGNS.map((r, i) => {
         const house = houseOf(signIndex, i);
+        // Every entry opens with the part of life that house covers.
+        const [, topic, rest] = text[r.slug].match(/^(.+?\.) (.+)$/)!;
         return (
           <div key={r.slug} id={`${idPrefix}-${r.slug}-rising`} className="scroll-mt-24 rounded-xl border border-slate-200 bg-white p-4">
             <h4 className="flex flex-wrap items-baseline gap-x-2 font-heading text-base font-bold text-slate-900">
               {r.name} rising
               <span className="font-sans text-xs font-medium text-slate-500">{ordinal(house)} house</span>
             </h4>
-            <p className="text-xs text-slate-500">{HOUSE_THEMES[house - 1].topic}</p>
-            <p className="mt-2 text-sm leading-relaxed text-slate-700">{text[r.slug]}</p>
+            <p className="mt-1.5 text-sm leading-relaxed text-slate-700">
+              <strong className="font-semibold text-slate-900">{topic}</strong> {rest}
+            </p>
           </div>
         );
       })}

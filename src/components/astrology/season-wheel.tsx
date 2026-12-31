@@ -154,7 +154,9 @@ export function SeasonWheel({
     });
     setDay(best);
   };
-  const talk = lines.map((l) => `${l.A.b} ${VERB[l.name]} ${l.B.b}`);
+  // Key dates on this day first, then whoever else is close to lined up.
+  const today = marks.filter((m) => dayFmt.format(new Date(m.at)) === dayFmt.format(t)).map((m) => m.name);
+  const near = lines.map((l) => `${l.A.b} ${VERB[l.name]} ${l.B.b}`).filter((x) => !today.some((m) => m.startsWith(x)));
 
   return (
     <figure className="overflow-hidden rounded-2xl bg-gradient-to-br from-[#151326] via-[#1a2742] to-[#213752] p-3 text-slate-200 shadow-md sm:p-6">
@@ -225,7 +227,9 @@ export function SeasonWheel({
           className="mt-2 h-11 w-full cursor-pointer accent-[#d8b26e]"
         />
         <p className="min-h-10 text-sm leading-relaxed">
-          {talk.length ? `Lined up: ${talk.join(", ")}.` : "Nobody is lined up closely on this day."}
+          {today.length > 0 && <strong className="font-semibold text-white">{today.join(", ")}. </strong>}
+          {near.length > 0 && `Close to lined up: ${near.join(", ")}.`}
+          {!today.length && !near.length && "Nobody's lined up closely on this day."}
         </p>
         {marks.length > 0 && (
           <div className="mt-2 flex flex-wrap gap-2">
@@ -239,7 +243,7 @@ export function SeasonWheel({
         <figcaption className="mt-3 text-xs leading-relaxed text-slate-300">
           You&apos;re looking down at the zodiac with the Earth in the middle.{" "}
           {SIGNS[signIndex].name} is lit up. A dashed edge means that planet is retrograde, and a line
-          between two planets means they&apos;re lined up that day. Positions are for noon Central.
+          between two planets means they&apos;re lined up, or close to it. Positions are for noon Central.
         </figcaption>
       </div>
     </figure>

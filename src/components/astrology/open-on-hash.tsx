@@ -10,7 +10,7 @@ export function OpenOnHash() {
       const el = id && document.getElementById(id);
       if (!el) return;
       for (let d = el.closest("details"); d; d = d.parentElement?.closest("details") ?? null) d.open = true;
-      el.scrollIntoView({ block: "start" });
+      el.scrollIntoView({ block: "start", behavior: "instant" });
     };
     const fromUrl = () => show(decodeURIComponent(window.location.hash.slice(1)));
     // A second tap on the same link changes nothing in the address, so watch taps too.
