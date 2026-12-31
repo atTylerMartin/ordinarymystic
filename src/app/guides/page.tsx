@@ -3,6 +3,7 @@ import { listGuides, type Guide } from "@/lib/content";
 import { Card, CardDescription, CardHeader, CardTitle } from "@/components/card";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { CATEGORY_LABELS, GuideMeta } from "@/components/guide-meta";
+import { SIGNS } from "@/lib/astrology/signs";
 import { pageMetadata } from "@/lib/metadata";
 
 export const metadata = pageMetadata("/guides");
@@ -49,6 +50,31 @@ export default function GuidesIndexPage() {
           </p>
         </div>
       </Link>
+
+      <section className="space-y-4">
+        <h2 className="font-heading text-xl font-bold tracking-tight text-slate-900">
+          <Link href="/astrology/signs" className="underline-offset-4 hover:underline">
+            The twelve signs
+          </Link>
+        </h2>
+        <p className="max-w-2xl text-sm leading-relaxed text-slate-700">
+          What each sign means as a Sun, Moon, or rising sign, some people you might know who have
+          it, and what its season brings.
+        </p>
+        <ul className="grid grid-cols-2 gap-2 sm:grid-cols-3 md:grid-cols-4">
+          {SIGNS.map((sign) => (
+            <li key={sign.slug}>
+              <Link
+                href={`/astrology/signs/${sign.slug}`}
+                className="flex min-h-12 items-center gap-3 rounded-xl border border-slate-200 bg-white px-4 py-2 font-medium text-slate-900 hover:border-slate-400"
+              >
+                <span aria-hidden className="text-xl text-[#2d2a4a]">{sign.glyph}</span>
+                {sign.name}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </section>
 
       {groups.map((group) => (
         <section key={group.heading} className="space-y-4">

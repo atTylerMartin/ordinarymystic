@@ -281,6 +281,7 @@ first. Implementing sessions start here. Nothing personal or financial goes in t
 
 ## Sign pages (/astrology/signs/<sign>)
 
+- **Linked from** the footer (`nav.ts`), the Guides index, `/astrology`, and the 2027 page.
 - **One page per sign, for good.** `content/astrology/signs/<sign>/sign.md` is what's true
   every year. Each year's season is a file beside it (`2027.md`, `2026.md`): the newest opens
   first and the older ones fold up under it. No year in the address.
