@@ -217,7 +217,7 @@ export function YearAheadSchema() {
             author: { "@id": PERSON_ID },
             publisher: { "@id": ORG_ID },
             mainEntityOfPage: url,
-            image: `${SITE_URL}/images/astrology/2027-og.png`,
+            image: `${SITE_URL}/images/2027/year-ahead-og.png`,
             video: { "@id": `${url}#video` },
           },
           {
