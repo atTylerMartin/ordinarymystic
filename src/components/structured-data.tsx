@@ -237,6 +237,30 @@ export function YearAheadSchema() {
   );
 }
 
+/** Article for a registered astrology page that isn't a markdown guide. `published` is the
+ * day the page really went live. */
+export function AstrologyArticleSchema({ path, published }: { path: string; published: string }) {
+  const route = getRoute(path);
+  const url = `${SITE_URL}${path}`;
+  return (
+    <JsonLd
+      data={{
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "@id": `${url}#article`,
+        headline: route.title,
+        description: route.description,
+        datePublished: published,
+        dateModified: route.updated,
+        author: { "@id": PERSON_ID },
+        publisher: { "@id": ORG_ID },
+        mainEntityOfPage: url,
+        image: `${SITE_URL}${OG_DEFAULT.url}`,
+      }}
+    />
+  );
+}
+
 /** FAQPage from every question in `src/lib/content/faq.ts`. Rendered on /faq
  * only: it is the site's one FAQPage. Other pages show visible FAQs with no
  * schema. */

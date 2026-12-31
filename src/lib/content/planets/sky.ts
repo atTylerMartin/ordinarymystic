@@ -1,7 +1,7 @@
 // Where each planet is during a year, in US Central time. Generated Dec 30, 2026
 // with PyEphem and checked against Astronomy Engine (617 events, largest
 // difference 0.008 degrees). Eclipse types are NASA's. To add a year, add one
-// block. `from` is the day a planet enters a sign.
+// block. `from` is the day a planet enters a sign, so the first one is from the year before.
 
 import type { SignName } from "@/lib/zodiac";
 import type { PlanetSlug } from "./types";
@@ -25,7 +25,7 @@ export const SKY: Record<number, YearSky> = {
   2027: {
     sun: {
       signs: [
-        { sign: "Capricorn", from: "2027-01-01" },
+        { sign: "Capricorn", from: "2026-12-21" },
         { sign: "Aquarius", from: "2027-01-20" },
         { sign: "Pisces", from: "2027-02-18" },
         { sign: "Aries", from: "2027-03-20" },
@@ -43,7 +43,7 @@ export const SKY: Record<number, YearSky> = {
     },
     mercury: {
       signs: [
-        { sign: "Capricorn", from: "2027-01-01" },
+        { sign: "Capricorn", from: "2026-12-25" },
         { sign: "Aquarius", from: "2027-01-13" },
         { sign: "Pisces", from: "2027-01-31" },
         { sign: "Aquarius", from: "2027-02-18" },
@@ -67,7 +67,7 @@ export const SKY: Record<number, YearSky> = {
     },
     venus: {
       signs: [
-        { sign: "Scorpio", from: "2027-01-01" },
+        { sign: "Scorpio", from: "2026-12-04" },
         { sign: "Sagittarius", from: "2027-01-07" },
         { sign: "Capricorn", from: "2027-02-03" },
         { sign: "Aquarius", from: "2027-03-01" },
@@ -88,7 +88,7 @@ export const SKY: Record<number, YearSky> = {
     },
     mars: {
       signs: [
-        { sign: "Virgo", from: "2027-01-01" },
+        { sign: "Virgo", from: "2026-11-25" },
         { sign: "Leo", from: "2027-02-21" },
         { sign: "Virgo", from: "2027-05-14" },
         { sign: "Libra", from: "2027-07-15" },
@@ -100,14 +100,14 @@ export const SKY: Record<number, YearSky> = {
     },
     jupiter: {
       signs: [
-        { sign: "Leo", from: "2027-01-01" },
+        { sign: "Leo", from: "2026-06-30" },
         { sign: "Virgo", from: "2027-07-25" },
       ],
       retrograde: [{ from: "2027-01-01", to: "2027-04-12" }],
     },
     saturn: {
       signs: [
-        { sign: "Aries", from: "2027-01-01" },
+        { sign: "Aries", from: "2026-02-13" },
       ],
       retrograde: [{ from: "2027-08-09", to: "2027-12-23" }],
     },
@@ -142,7 +142,7 @@ export const SKY: Record<number, YearSky> = {
   2026: {
     sun: {
       signs: [
-        { sign: "Capricorn", from: "2026-01-01" },
+        { sign: "Capricorn", from: "2025-12-21" },
         { sign: "Aquarius", from: "2026-01-19" },
         { sign: "Pisces", from: "2026-02-18" },
         { sign: "Aries", from: "2026-03-20" },
@@ -160,7 +160,7 @@ export const SKY: Record<number, YearSky> = {
     },
     mercury: {
       signs: [
-        { sign: "Sagittarius", from: "2026-01-01" },
+        { sign: "Sagittarius", from: "2025-12-11" },
         { sign: "Capricorn", from: "2026-01-01" },
         { sign: "Aquarius", from: "2026-01-20" },
         { sign: "Pisces", from: "2026-02-06" },
@@ -179,7 +179,7 @@ export const SKY: Record<number, YearSky> = {
     },
     venus: {
       signs: [
-        { sign: "Capricorn", from: "2026-01-01" },
+        { sign: "Capricorn", from: "2025-12-24" },
         { sign: "Aquarius", from: "2026-01-17" },
         { sign: "Pisces", from: "2026-02-10" },
         { sign: "Aries", from: "2026-03-06" },
@@ -197,7 +197,7 @@ export const SKY: Record<number, YearSky> = {
     },
     mars: {
       signs: [
-        { sign: "Capricorn", from: "2026-01-01" },
+        { sign: "Capricorn", from: "2025-12-15" },
         { sign: "Aquarius", from: "2026-01-23" },
         { sign: "Pisces", from: "2026-03-02" },
         { sign: "Aries", from: "2026-04-09" },
@@ -211,14 +211,14 @@ export const SKY: Record<number, YearSky> = {
     },
     jupiter: {
       signs: [
-        { sign: "Cancer", from: "2026-01-01" },
+        { sign: "Cancer", from: "2025-06-09" },
         { sign: "Leo", from: "2026-06-30" },
       ],
       retrograde: [{ from: "2026-01-01", to: "2026-03-10" }, { from: "2026-12-12", to: "2026-12-31" }],
     },
     saturn: {
       signs: [
-        { sign: "Pisces", from: "2026-01-01" },
+        { sign: "Pisces", from: "2025-09-01" },
         { sign: "Aries", from: "2026-02-13" },
       ],
       retrograde: [{ from: "2026-07-26", to: "2026-12-10" }],

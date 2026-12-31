@@ -77,6 +77,7 @@ export const venus: PlanetContent = {
     {
       year: 2027,
       title: "Venus in 2027: carrying out the choice",
+      lesson: "Give what you value a real shape.",
       search: "Plus Venus in 2027, a year with no retrograde.",
       landing:
         "If you just found out Venus is your Time Lord, here's your planet's year. The first thing to know is that she doesn't go retrograde at all in 2027. Her last one ended in November 2026, and the next one starts in May 2028.",

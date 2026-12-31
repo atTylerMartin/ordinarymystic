@@ -68,6 +68,11 @@ TikTok coins, for viewers of the live stream only.
   astrology of 2027: every retrograde, eclipse, and major transit with dates in
   US Central time, all twelve rising signs, the seven traditional planets, a
   six-minute video, and an interactive wheel showing any day of the year
+- https://ordinarymysticreadings.com/astrology/planets : the seven traditional
+  planets, what each one means, and which one is running your year. One page
+  for each at /astrology/planets/<planet> (sun, moon, mercury, venus, mars,
+  jupiter, saturn): meaning, the signs it rules, what it's like as a Time Lord,
+  and what it does in 2027 and 2026, with dates in US Central time
 - https://ordinarymysticreadings.com/faq : every question about booking,
   recorded and live readings, astrology, the reader, and in-person readings
 - https://ordinarymysticreadings.com/about : Tyler Martin, the reader, and

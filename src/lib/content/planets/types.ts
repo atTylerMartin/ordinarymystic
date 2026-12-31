@@ -22,6 +22,8 @@ export type LabeledText = { label: string; text: string };
 export type PlanetYear = {
   year: number;
   title: string;
+  /** The year's lesson in one line. Shown on the index too. */
+  lesson?: string;
   /** Newest year only: a short sentence added to the search description. */
   search?: string;
   /** First lines under the heading, for someone who just learned their Time Lord. */

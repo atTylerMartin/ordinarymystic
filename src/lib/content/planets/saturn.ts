@@ -78,6 +78,7 @@ export const saturn: PlanetContent = {
     {
       year: 2027,
       title: "Saturn in 2027: the strict teacher",
+      lesson: "Build something that holds up in real life.",
       search: "Plus Saturn in Aries in 2027, with key dates.",
       landing:
         "If you just found out Saturn is your Time Lord, take a breath. This is a year with a teacher in it, and he tells you what he expects months before he checks. He's in Aries the whole time.",

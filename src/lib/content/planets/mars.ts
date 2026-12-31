@@ -78,6 +78,7 @@ export const mars: PlanetContent = {
     {
       year: 2027,
       title: "Mars in 2027: back to training camp",
+      lesson: "Put your energy where it's worth the fight.",
       search: "Plus Mars in 2027 and his retrograde dates.",
       landing:
         "If you just found out Mars is your Time Lord, this is your planet's year. He starts it retrograde, so if January to March feels like a lot of effort for not much distance, you're right on schedule.",

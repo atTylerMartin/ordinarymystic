@@ -11,6 +11,7 @@
 // `content.ts`, so no client component may import it.
 
 import { getAllToolsSync, listGuides } from "@/lib/content";
+import { planetDescription, PLANETS, planetTitle } from "@/lib/content/planets";
 import { priceFrom } from "@/lib/content/readings";
 import { LIVE, RECORDED, REPORT_2027 } from "@/lib/offerings";
 
@@ -272,8 +273,39 @@ const guideRoutes: RouteEntry[] = guides.map((g) => ({
   audience: "students",
 }));
 
+// The planet pages come from src/lib/content/planets. They sit under /astrology once that
+// page is registered.
+const planetRoutes: RouteEntry[] = [
+  {
+    path: "/astrology/planets",
+    label: "Planets",
+    title: "The Seven Planets in Astrology and What They Mean",
+    description:
+      "The seven traditional planets in plain English: what each one means, the signs it rules, and how to find the one that's running your year.",
+    priority: 0.8,
+    changeFrequency: "monthly",
+    updated: PLANETS.reduce((latest, p) => (p.updated > latest ? p.updated : latest), ""),
+    parent: staticRoutes.some((r) => r.path === "/astrology") ? "/astrology" : "/",
+    audience: "all",
+  },
+  ...PLANETS.map(
+    (p): RouteEntry => ({
+      path: `/astrology/planets/${p.slug}`,
+      label: p.name,
+      title: planetTitle(p),
+      description: planetDescription(p),
+      priority: 0.8,
+      changeFrequency: "monthly",
+      updated: p.updated,
+      parent: "/astrology/planets",
+      audience: "all",
+    }),
+  ),
+];
+
 export const routes: RouteEntry[] = [
   ...staticRoutes,
+  ...planetRoutes,
   ...toolRoutes,
   ...guideRoutes,
 ];

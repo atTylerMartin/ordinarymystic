@@ -76,6 +76,7 @@ export const mercury: PlanetContent = {
     {
       year: 2027,
       title: "Mercury in 2027: the study guide and the final",
+      lesson: "Put words and structure to what you already know.",
       search: "Plus Mercury in 2027, with every retrograde date.",
       landing:
         "If you just found out Mercury is your Time Lord, this is what your planet is walking into this year. If you're here for the retrograde dates, they're in the list below.",

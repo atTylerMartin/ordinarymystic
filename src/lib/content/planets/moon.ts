@@ -75,6 +75,7 @@ export const moon: PlanetContent = {
     {
       year: 2027,
       title: "The Moon in 2027: she sees everything",
+      lesson: "Find your footing while things are still moving.",
       search: "Plus every 2027 new moon, full moon, and eclipse date.",
       landing:
         "If you just found out the Moon is your Time Lord, here's how her year looks. She goes around the whole zodiac every month, so her story is mostly about where she is on the big days. Every new and full moon is listed below.",

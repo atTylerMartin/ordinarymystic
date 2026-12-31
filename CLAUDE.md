@@ -263,6 +263,19 @@ first. Implementing sessions start here. Nothing personal or financial goes in t
   `src/components/year-ahead/controller.js`. Its positions run from mid November 2026 to
   early January 2028.
 
+## The planet pages (/astrology/planets)
+
+- **Copy** is one file per planet in `src/lib/content/planets/`. The lasting part has no year
+  in it. `years` is newest first: the first entry shows open at `#<year>`, and the rest fold up
+  with their text still in the HTML. The title and search description pick up the newest year.
+- **To add a year**: add one block at the top of each planet's `years`, one block to `sky.ts`
+  (signs, retrogrades, moons), and bump `updated`. Nothing else changes.
+- **Dates** are US Central. Run `npm run check:planets` after changing one; it checks sign and
+  retrograde dates in the copy against `sky.ts`.
+- **Links to pages that don't exist yet** (a sign page, say) show as plain text until the page
+  is in `routes.ts`. Use `[label](/path)` in the copy, or `LiveLink`.
+- `/planets` is a short address for `/astrology/2027`, not for these pages.
+
 ## Long-term plan
 
 See [`plans/product-roadmap.md`](plans/product-roadmap.md) for the multi-phase

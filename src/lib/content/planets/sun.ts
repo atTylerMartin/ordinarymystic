@@ -76,6 +76,7 @@ export const sun: PlanetContent = {
     {
       year: 2027,
       title: "The Sun in 2027: a full house, and then a quiet one",
+      lesson: "Know why you want to be seen.",
       search: "Plus the Sun in 2027, with a total eclipse in Leo.",
       landing:
         "If you just found out the Sun is your Time Lord, this is the year he has coming. He makes the same trip every year, so the interesting part is who's staying at his house when he gets there.",

@@ -77,6 +77,7 @@ export const jupiter: PlanetContent = {
     {
       year: 2027,
       title: "Jupiter in 2027: from the cheering section to the workshop",
+      lesson: "Grow by getting better at it.",
       search: "Plus Jupiter in 2027, from Leo into Virgo.",
       landing:
         "If you just found out Jupiter is your Time Lord, here's the year your planet has ahead of him. It comes in two halves, and the change happens on July 25, when he leaves Leo for Virgo.",
