@@ -127,10 +127,8 @@ Each is at https://ordinarymysticreadings.com/guides/<slug>.
 
 ## Tools
 
-- everyday-checkin-notion-dashboard : Everyday Check-In Dashboard, a Notion
-  workspace for tracking mood, focus, and energy
-- recorded-reflection-spread-notion-kit : Recorded Reflection Spread Kit, a
-  Notion workspace for organizing recorded tarot readings and reflections
+- /tools : the Simple Tarot Journal and Complete Tarot Dashboard Notion
+  templates, and the digital tarot deck
 
 ## Related
 

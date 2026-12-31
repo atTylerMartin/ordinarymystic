@@ -1,5 +1,7 @@
 {
   "redirects": [
+    { "source": "/tools/everyday-checkin-notion-dashboard", "destination": "/tools", "permanent": false },
+    { "source": "/tools/recorded-reflection-spread-notion-kit", "destination": "/tools", "permanent": false },
     { "source": "/planets", "destination": "/astrology/2027", "permanent": false },
     { "source": "/guides/aries-season-26", "destination": "/astrology/signs/aries#2026", "permanent": true },
     { "source": "/blog/aries-season-26", "destination": "/astrology/signs/aries#2026", "permanent": true },
