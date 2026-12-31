@@ -253,6 +253,12 @@ first. Implementing sessions start here. Nothing personal or financial goes in t
   match the words on screen in `public/videos/planets-2027.mp4`, so change both or neither.
 - **The report offers** (`ReportOffer`, `ClosingOffer`) sit in `WhileOpen`, so they take
   themselves down after `REPORT_2027.closesAt`. The page has to read well without them.
+- **"Find your part in 2027"** (`your-year.tsx`) turns a rising sign and an age into the
+  year's house, its planet, and a reading list. It reads `routes.ts`: once all twelve
+  `/astrology/signs/<sign>` pages are registered it asks for Sun and Moon signs too and links
+  to `/astrology/signs/<sign>#2027`, and each `/astrology/planets/<planet>` page is linked at
+  `#2027` as soon as it's registered. So those pages need a section with `id="2027"`. Link to
+  it with a sign filled in: `/astrology/2027?rising=aquarius#your-2027`.
 - **The wheel can go on other pages**: see the head comment of
   `src/components/year-ahead/controller.js`. Its positions run from mid November 2026 to
   early January 2028.

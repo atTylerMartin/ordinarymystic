@@ -19,6 +19,7 @@ export const YEAR_AHEAD = {
   ],
 
   jumps: [
+    { href: "#your-2027", label: "Find your part" },
     { href: "#sky", label: "The wheel" },
     { href: "#dates", label: "Key dates" },
     { href: "#story", label: "The story and video" },
@@ -209,10 +210,14 @@ export const YEAR_AHEAD = {
     ],
   },
 
-  finder: {
-    title: "Which planet are you following in 2027?",
-    body: "Astrologers have been doing this one for about 2,000 years. Every birthday hands your year over to one planet, and they call it your Time Lord, which sounds like Doctor Who. Pick your rising sign and how old you are today, and I'll show you who you've got.",
+  picker: {
+    title: "Find your part in 2027",
+    body: "Astrologers have been doing this one for about 2,000 years. Every birthday hands your year over to one part of your life and one planet, and they call that planet your Time Lord, which sounds like Doctor Who. Pick your rising sign, slide to the age you're turning, and I'll show you who you've got and what I'd read first.",
+    noTime: "Don't know your rising sign?",
+    empty: "Pick your rising sign, and your year shows up right here.",
+    next: "What I'd read first",
     privacy: "This stays on the page. It isn't saved or sent anywhere.",
+    fromPlanets: "Find out which planet you're following",
   },
 
   planets: {

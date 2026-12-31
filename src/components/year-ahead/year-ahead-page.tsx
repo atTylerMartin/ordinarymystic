@@ -4,13 +4,14 @@ import { Container } from "@/components/container";
 import { BreadcrumbSchema } from "@/components/structured-data";
 import { ArrowLink } from "@/components/page-parts";
 import { ClosingOffer, ReportOffer } from "@/components/year-ahead/offer";
-import { PlanetFinder } from "@/components/year-ahead/planet-finder";
+import { YourYear, type YourYearLinks } from "@/components/year-ahead/your-year";
 import { Wheel } from "@/components/year-ahead/wheel";
 import { YearAheadRuntime } from "@/components/year-ahead/runtime";
 import { YEAR_AHEAD as C, YEAR_AHEAD_PATH } from "@/lib/content/year-ahead-2027";
 import DATA from "@/lib/planets-2027/events.json";
-import { landing, SIGN_NAMES } from "@/lib/planets-2027/houses";
+import { landing, RULERS, SIGN_NAMES, type Planet } from "@/lib/planets-2027/houses";
 import { SCENES } from "@/lib/planets-2027/scenes";
+import { routes } from "@/lib/routes";
 import { cn } from "@/lib/utils";
 
 const gradient = "bg-gradient-to-br from-[#151326] via-[#1a2742] to-[#213752]";
@@ -18,6 +19,23 @@ const startOf = (id: string) => {
   const s = Number(DATA.cuts.find((c) => c[0] === id)?.[1] ?? 0);
   return `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
 };
+
+/** The picker links to a sign's or planet's own page once it's in routes.ts, and to its
+ * section here until then. */
+function yourYearLinks(): YourYearLinks {
+  const has = (path: string) => routes.some((r) => r.path === path);
+  const signPath = (s: string) => `/astrology/signs/${s.toLowerCase()}`;
+  const planetPath = (p: string) => `/astrology/planets/${p.toLowerCase()}`;
+  const hasSignPages = SIGN_NAMES.every((s) => has(signPath(s)));
+  const planets = Object.fromEntries(
+    RULERS.map((p) => [p, has(planetPath(p)) ? `${planetPath(p)}#2027` : `#${p.toLowerCase()}`]),
+  ) as Record<Planet, string>;
+  return {
+    hasSignPages,
+    planets,
+    signs: SIGN_NAMES.map((s) => (hasSignPages ? `${signPath(s)}#2027` : `#${s.toLowerCase()}-rising`)),
+  };
+}
 
 function Band({
   id,
@@ -102,6 +120,13 @@ export function YearAheadPage() {
             ))}
           </ul>
         </nav>
+      </Band>
+
+      {/* YOUR PART */}
+      <Band id="your-2027" bg="#ffffff">
+        <H2>{C.picker.title}</H2>
+        <p className={cn(lede, "mb-7")}>{C.picker.body}</p>
+        <YourYear links={yourYearLinks()} />
       </Band>
 
       {/* THE WHEEL */}
@@ -294,9 +319,9 @@ export function YearAheadPage() {
       <Band id="planets" bg="#eef1f5">
         <H2>{C.planets.title}</H2>
         <p className={lede}>{C.planets.body}</p>
-        <div className="mt-8">
-          <PlanetFinder />
-        </div>
+        <p className="mt-3">
+          <ArrowLink href="#your-2027">{C.picker.fromPlanets}</ArrowLink>
+        </p>
         <div className="mt-4 divide-y divide-slate-300">
           {C.planets.list.map((p) => (
             <section
