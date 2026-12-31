@@ -50,19 +50,6 @@ export default function GuidesIndexPage() {
         </div>
       </Link>
 
-      <Link
-        href="/astrology/signs"
-        className="group block rounded-2xl border border-slate-200 bg-white p-6 hover:border-slate-400 sm:p-8"
-      >
-        <h2 className="font-heading text-xl font-bold tracking-tight text-slate-900 underline-offset-4 group-hover:underline">
-          The twelve signs, one at a time
-        </h2>
-        <p className="mt-2 max-w-2xl text-sm leading-relaxed text-slate-700">
-          What each sign means, some people who have it, and what its season brings this year. The season guides live
-          there now.
-        </p>
-      </Link>
-
       {groups.map((group) => (
         <section key={group.heading} className="space-y-4">
           <h2 className="font-heading text-xl font-bold tracking-tight text-slate-900">
