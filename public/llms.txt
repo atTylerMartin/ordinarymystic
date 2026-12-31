@@ -64,6 +64,11 @@ TikTok coins, for viewers of the live stream only.
   birth
 - https://ordinarymysticreadings.com/2027 : the 2027 report, a written year
   report with astrology and tarot, on sale through January 31, 2027
+- https://ordinarymysticreadings.com/astrology : astrology in plain English,
+  with the twelve signs and the year ahead
+- https://ordinarymysticreadings.com/astrology/signs : the twelve zodiac signs,
+  each at /astrology/signs/<sign>, with its Sun, Moon, and rising meanings and
+  its 2027 season dates and transits
 - https://ordinarymysticreadings.com/astrology/2027 : a free guide to the
   astrology of 2027: every retrograde, eclipse, and major transit with dates in
   US Central time, all twelve rising signs, the seven traditional planets, a

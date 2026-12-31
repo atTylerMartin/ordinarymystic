@@ -163,6 +163,31 @@ body {
   @apply rounded-lg border border-slate-200 bg-white px-2 py-1.5 text-center text-xs font-medium no-underline hover:border-slate-400;
 }
 
+/* Astrology pages: a little larger than the guides, for long reading on a phone. */
+.astro-prose h2 {
+  font-family: var(--font-montserrat), var(--font-geist-sans), system-ui, sans-serif;
+  @apply text-2xl font-black tracking-tight;
+}
+
+.astro-prose h3 {
+  font-family: var(--font-montserrat), var(--font-geist-sans), system-ui, sans-serif;
+  @apply mt-8 text-xl font-bold tracking-tight;
+}
+
+.astro-prose h4 {
+  @apply mt-6 text-base font-semibold text-slate-900;
+}
+
+.astro-prose > :first-child {
+  @apply mt-0;
+}
+
+.astro-prose p,
+.astro-prose ul,
+.astro-prose ol {
+  @apply text-base;
+}
+
 /* Hero background image: set --hero-bg-image in a selector that targets the hero, e.g.:
    :root { --hero-bg-image: url('/images/hero-bg.jpg'); }
    Or add background-image directly to .hero-bg in your own overrides. */

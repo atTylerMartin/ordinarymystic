@@ -10,6 +10,7 @@
 // rather than listed by hand. `routes.ts` reads the filesystem through
 // `content.ts`, so no client component may import it.
 
+import { publishedSigns, signMeta } from "@/lib/astrology/content";
 import { getAllToolsSync, listGuides } from "@/lib/content";
 import { planetDescription, PLANETS, planetTitle } from "@/lib/content/planets";
 import { priceFrom } from "@/lib/content/readings";
@@ -121,9 +122,8 @@ const staticRoutes: RouteEntry[] = [
     priority: 0.9,
     changeFrequency: "weekly",
     updated: "2026-12-30",
-    // The free guide; /2027 is the report's sales page. The parent becomes "/astrology" once
-    // that page is registered here (getRoute throws on a parent that isn't).
-    parent: "/",
+    // The free guide; /2027 is the report's sales page.
+    parent: "/astrology",
     absoluteTitle: true,
     audience: "all",
   },
@@ -283,7 +283,7 @@ const planetsIndex: RouteEntry = {
   priority: 0.8,
   changeFrequency: "monthly",
   updated: PLANETS.reduce((latest, p) => (p.updated > latest ? p.updated : latest), ""),
-  parent: "/",
+  parent: "/astrology",
   audience: "all",
 };
 
@@ -304,9 +304,54 @@ const planetRoutes: RouteEntry[] = [
   ),
 ];
 
+// /astrology and the twelve signs. Planets, houses, and years hang off /astrology too.
+const signRoutes: RouteEntry[] = publishedSigns().map((s) => {
+  const m = signMeta(s.slug);
+  return {
+    path: `/astrology/signs/${s.slug}`,
+    label: s.name,
+    title: m.title,
+    description: m.description,
+    priority: 0.8,
+    changeFrequency: "monthly",
+    updated: m.updated,
+    parent: "/astrology/signs",
+    audience: "students",
+  };
+});
+
+const astrologyRoutes: RouteEntry[] = [
+  {
+    path: "/astrology",
+    label: "Astrology",
+    title: "Astrology in Plain English: Signs, Planets, and the Year Ahead",
+    description:
+      "Grounded astrology without the woo: what the twelve signs mean, what the planets are doing this year, and where to start with your own chart.",
+    priority: 0.8,
+    changeFrequency: "monthly",
+    updated: "2026-12-30",
+    parent: "/",
+    audience: "students",
+  },
+  {
+    path: "/astrology/signs",
+    label: "Signs",
+    title: "The 12 Zodiac Signs: Meanings, Elements, and 2027 Dates",
+    description:
+      "All twelve zodiac signs in order, with each one's element, mode, ruler, and 2027 season dates, and a page on each sign's Sun, Moon, and rising.",
+    priority: 0.8,
+    changeFrequency: "monthly",
+    updated: "2026-12-30",
+    parent: "/astrology",
+    audience: "students",
+  },
+  ...signRoutes,
+];
+
 export const routes: RouteEntry[] = [
   ...staticRoutes,
   ...planetRoutes,
+  ...astrologyRoutes,
   ...toolRoutes,
   ...guideRoutes,
 ];
@@ -323,3 +368,6 @@ export function getRoute(path: string): RouteEntry {
   }
   return route;
 }
+
+/** For links to pages that may not be up yet. */
+export const hasRoute = (path: string): boolean => routes.some((r) => r.path === path);

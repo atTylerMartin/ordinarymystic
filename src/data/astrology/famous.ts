@@ -1,0 +1,82 @@
+// Famous people for the sign pages. Everyone here has an AA Rodden rating, which
+// means the birth time comes from a birth certificate or birth record. Ratings and
+// times read on Astrotheme on 2026-12-30 (Beyonce's on Astro-Databank too), and
+// every placement was recalculated from them. Nobody whose Moon or rising sign
+// sits within a degree of changing is listed under it.
+
+type Person = { name: string; as: string };
+
+const P = {
+  brando: { name: "Marlon Brando", as: "actor" },
+  aretha: { name: "Aretha Franklin", as: "singer" },
+  diana: { name: "Diana Ross", as: "singer" },
+  vangogh: { name: "Vincent van Gogh", as: "painter" },
+  streisand: { name: "Barbra Streisand", as: "singer and actor" },
+  clooney: { name: "George Clooney", as: "actor" },
+  hepburn: { name: "Audrey Hepburn", as: "actor" },
+  cher: { name: "Cher", as: "singer and actor" },
+  elizabeth: { name: "Queen Elizabeth II", as: "queen" },
+  joel: { name: "Billy Joel", as: "singer-songwriter" },
+  marilyn: { name: "Marilyn Monroe", as: "actor" },
+  jolie: { name: "Angelina Jolie", as: "actor" },
+  dylan: { name: "Bob Dylan", as: "songwriter" },
+  prince: { name: "Prince", as: "musician" },
+  hanks: { name: "Tom Hanks", as: "actor" },
+  frida: { name: "Frida Kahlo", as: "painter" },
+  robin: { name: "Robin Williams", as: "comedian and actor" },
+  streep: { name: "Meryl Streep", as: "actor" },
+  obama: { name: "Barack Obama", as: "former president" },
+  whitney: { name: "Whitney Houston", as: "singer" },
+  madonna: { name: "Madonna", as: "singer" },
+  lucille: { name: "Lucille Ball", as: "comedian and actor" },
+  beyonce: { name: "Beyoncé", as: "singer" },
+  loren: { name: "Sophia Loren", as: "actor" },
+  murray: { name: "Bill Murray", as: "actor" },
+  connery: { name: "Sean Connery", as: "actor" },
+  serena: { name: "Serena Williams", as: "tennis champion" },
+  gwyneth: { name: "Gwyneth Paltrow", as: "actor" },
+  kim: { name: "Kim Kardashian", as: "TV personality" },
+  carter: { name: "Jimmy Carter", as: "former president" },
+  springsteen: { name: "Bruce Springsteen", as: "songwriter" },
+  bardot: { name: "Brigitte Bardot", as: "actor" },
+  leo: { name: "Leonardo DiCaprio", as: "actor" },
+  julia: { name: "Julia Roberts", as: "actor" },
+  whoopi: { name: "Whoopi Goldberg", as: "actor and host" },
+  katy: { name: "Katy Perry", as: "singer" },
+  grace: { name: "Grace Kelly", as: "actor and princess" },
+  jodie: { name: "Jodie Foster", as: "actor and director" },
+  hendrix: { name: "Jimi Hendrix", as: "guitarist" },
+  billie: { name: "Billie Eilish", as: "singer" },
+  bruce: { name: "Bruce Lee", as: "martial artist and actor" },
+  dionne: { name: "Dionne Warwick", as: "singer" },
+  elvis: { name: "Elvis Presley", as: "singer" },
+  ali: { name: "Muhammad Ali", as: "boxer" },
+  joplin: { name: "Janis Joplin", as: "singer" },
+  denzel: { name: "Denzel Washington", as: "actor" },
+  aniston: { name: "Jennifer Aniston", as: "actor" },
+  newman: { name: "Paul Newman", as: "actor" },
+  fdr: { name: "Franklin D. Roosevelt", as: "former president" },
+  farrah: { name: "Farrah Fawcett", as: "actor" },
+  einstein: { name: "Albert Einstein", as: "physicist" },
+  jobs: { name: "Steve Jobs", as: "Apple co-founder" },
+  cobain: { name: "Kurt Cobain", as: "musician" },
+  drew: { name: "Drew Barrymore", as: "actor and host" },
+  crystal: { name: "Billy Crystal", as: "comedian and actor" },
+} satisfies Record<string, Person>;
+
+export type Famous = { sun: Person[]; moon: Person[]; rising: Person[] };
+
+export const FAMOUS: Record<string, Famous> = {
+  aries: { sun: [P.aretha, P.diana, P.brando, P.vangogh], moon: [P.whitney, P.jolie, P.jobs], rising: [P.streisand, P.billie] },
+  taurus: { sun: [P.elizabeth, P.streisand, P.hepburn, P.joel], moon: [P.streep, P.dylan, P.diana], rising: [P.serena, P.crystal] },
+  gemini: { sun: [P.marilyn, P.prince, P.dylan, P.jolie], moon: [P.obama, P.gwyneth, P.bardot], rising: [P.springsteen, P.drew] },
+  cancer: { sun: [P.hanks, P.frida, P.robin, P.streep], moon: [P.aretha, P.cobain, P.drew], rising: [P.cher, P.einstein, P.joel] },
+  leo: { sun: [P.obama, P.whitney, P.madonna, P.lucille], moon: [P.streisand, P.hanks, P.julia], rising: [P.marilyn, P.ali, P.frida] },
+  virgo: { sun: [P.beyonce, P.loren, P.connery, P.murray], moon: [P.serena, P.madonna, P.jodie], rising: [P.jobs, P.hanks, P.cobain] },
+  libra: { sun: [P.serena, P.carter, P.gwyneth, P.bardot], moon: [P.leo, P.springsteen, P.joel], rising: [P.aniston, P.denzel, P.carter] },
+  scorpio: { sun: [P.leo, P.julia, P.whoopi, P.jodie], moon: [P.beyonce, P.katy, P.bruce], rising: [P.prince, P.aretha, P.grace] },
+  sagittarius: { sun: [P.hendrix, P.billie, P.bruce, P.dionne], moon: [P.aniston, P.einstein, P.vangogh], rising: [P.elvis, P.dylan, P.kim] },
+  capricorn: { sun: [P.elvis, P.ali, P.denzel, P.joplin], moon: [P.cher, P.clooney, P.lucille], rising: [P.elizabeth, P.loren, P.newman] },
+  aquarius: { sun: [P.aniston, P.newman, P.fdr, P.farrah], moon: [P.marilyn, P.ali, P.denzel, P.billie], rising: [P.obama, P.whoopi, P.joplin] },
+  pisces: { sun: [P.einstein, P.jobs, P.cobain, P.drew], moon: [P.robin, P.hepburn, P.grace], rising: [P.whitney, P.clooney, P.gwyneth] },
+};
