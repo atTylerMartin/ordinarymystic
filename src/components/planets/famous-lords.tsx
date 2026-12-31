@@ -48,14 +48,14 @@ export function FamousLords({
           const person: Person = PEOPLE[id];
           return (
             <li key={id} className="border-l-4 border-[#d8b26e] pl-4 text-base leading-snug text-slate-700">
-              <span className="block text-lg font-semibold text-slate-900">{person.name}</span>
-              <span className="block text-slate-600">
+              <p className="text-lg font-semibold text-slate-900">{person.name}</p>
+              <p className="text-slate-600">
                 {`${person.as}, `}
                 <LiveLink href={`/astrology/signs/${person.rising.toLowerCase()}`}>
                   {`${person.rising} rising`}
                 </LiveLink>
-              </span>
-              <span className="mt-2 block">{when(person, planet, year)}</span>
+              </p>
+              <p className="mt-2">{when(person, planet, year)}</p>
             </li>
           );
         })}
