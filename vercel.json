@@ -1,6 +1,10 @@
 {
   "redirects": [
     { "source": "/planets", "destination": "/astrology/2027", "permanent": false },
+    { "source": "/guides/aries-season-26", "destination": "/astrology/signs/aries#2026", "permanent": true },
+    { "source": "/blog/aries-season-26", "destination": "/astrology/signs/aries#2026", "permanent": true },
+    { "source": "/guides/taurus-season-26", "destination": "/astrology/signs/taurus#2026", "permanent": true },
+    { "source": "/blog/taurus-season-26", "destination": "/astrology/signs/taurus#2026", "permanent": true },
     { "source": "/blog", "destination": "/guides", "permanent": true },
     { "source": "/blog/:slug", "destination": "/guides/:slug", "permanent": true }
   ],

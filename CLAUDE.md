@@ -276,6 +276,25 @@ first. Implementing sessions start here. Nothing personal or financial goes in t
   is in `routes.ts`. Use `[label](/path)` in the copy, or `LiveLink`.
 - `/planets` is a short address for `/astrology/2027`, not for these pages.
 
+## Sign pages (/astrology/signs/<sign>)
+
+- **One page per sign, for good.** `content/astrology/signs/<sign>/sign.md` is what's true
+  every year. Each year's season is a file beside it (`2027.md`, `2026.md`): the newest opens
+  first and the older ones fold up under it. No year in the address.
+- **To add 2028:** add the season's dates (and daily positions) to
+  `src/data/astrology/seasons.json`, write `2028.md` in each sign's folder, and bump `updated`
+  in `sign.md`. Pages, wheel, `/astrology/signs`, and the home page card pick it up. Then
+  change `YEAR` in `src/app/astrology/signs/page.tsx`.
+- **A year is the year the season starts.** Capricorn's 2027 season runs Dec 21, 2027 to
+  Jan 20, 2028. Its `2026.md` covers both ends of 2026.
+- **Famous people** (`src/data/astrology/famous.ts`): AA Rodden rating only, no photos.
+- **Tarot:** `cards` in `sign.md` is Tyler's to write. Nothing shows until he fills it in.
+- **The home page card** (`season-feature.tsx`) moves to the next sign 14 days before its
+  season starts, in the browser, with no deploy.
+- **The Aries and Taurus 2026 sections** are guides from that spring, kept word for word. Their
+  old addresses redirect in `vercel.json`.
+- `time-lord-calculator.tsx` isn't on any page; the 2027 page has its own picker.
+
 ## Long-term plan
 
 See [`plans/product-roadmap.md`](plans/product-roadmap.md) for the multi-phase

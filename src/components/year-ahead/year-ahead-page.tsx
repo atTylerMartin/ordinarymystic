@@ -7,6 +7,7 @@ import { ClosingOffer, ReportOffer } from "@/components/year-ahead/offer";
 import { YourYear, type YourYearLinks } from "@/components/year-ahead/your-year";
 import { Wheel } from "@/components/year-ahead/wheel";
 import { YearAheadRuntime } from "@/components/year-ahead/runtime";
+import { allSeasons } from "@/lib/astrology/signs";
 import { YEAR_AHEAD as C, YEAR_AHEAD_PATH } from "@/lib/content/year-ahead-2027";
 import DATA from "@/lib/planets-2027/events.json";
 import { landing, RULERS, SIGN_NAMES, type Planet } from "@/lib/planets-2027/houses";
@@ -19,6 +20,8 @@ const startOf = (id: string) => {
   const s = Number(DATA.cuts.find((c) => c[0] === id)?.[1] ?? 0);
   return `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
 };
+
+const SEASONS_2027 = allSeasons().filter((s) => s.year === 2027);
 
 /** The picker links to a sign's or planet's own page once it's in routes.ts, and to its
  * section here until then. */
@@ -88,14 +91,16 @@ export function YearAheadPage() {
     <div data-ya-root="" {...acts} className="ya -mt-10 -mb-16">
       {/* HELLO */}
       <Band className={cn(gradient, "pt-8 sm:pt-10")}>
-        {/* Swap this for <Breadcrumbs path={YEAR_AHEAD_PATH} /> once /astrology is registered in
-            routes.ts, and make "/astrology" this route's parent there. */}
         <BreadcrumbSchema path={YEAR_AHEAD_PATH} />
         <nav aria-label="Breadcrumb" className="text-sm text-slate-300">
           <Link href="/" className="inline-block py-1 underline-offset-4 hover:underline">
             Home
           </Link>
-          {" / Astrology / "}
+          {" / "}
+          <Link href="/astrology" className="inline-block py-1 underline-offset-4 hover:underline">
+            Astrology
+          </Link>
+          {" / "}
           <span aria-current="page" className="font-medium text-white">2027</span>
         </nav>
         <h1 className="mt-6 max-w-4xl font-heading text-4xl font-black leading-[1.08] tracking-tight text-white sm:text-5xl">
@@ -424,7 +429,30 @@ export function YearAheadPage() {
         <div data-ya="list" className="list" />
       </Band>
 
-      {/* The twelve zodiac season guides get their links here, once those pages exist. */}
+      {/* THE SEASONS: one link per sign page, in the order they come up in 2027. */}
+      <Band bg="#eef1f5">
+        <H2>One season at a time</H2>
+        <p className={lede}>
+          Each zodiac sign has a page of its own, with what the sign means, some people you might know who have it, and
+          what its 2027 season is bringing. The next one&apos;s always a good place to start.
+        </p>
+        <ul className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          {SEASONS_2027.map((s) => (
+            <li key={s.slug}>
+              <Link
+                href={`/astrology/signs/${s.slug}#2027`}
+                className="flex min-h-14 items-center gap-3 rounded-xl border border-slate-200 bg-white px-4 py-3 hover:border-slate-400"
+              >
+                <span aria-hidden className="text-2xl text-[#2d2a4a]">{s.glyph}</span>
+                <span>
+                  <span className="block font-semibold text-slate-900">{s.name} season</span>
+                  <span className="block text-sm text-slate-600">{s.range}</span>
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </Band>
 
       {/* QUESTIONS AND CREDITS */}
       <Band id="questions" bg="#faf8f6">

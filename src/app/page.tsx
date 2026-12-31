@@ -5,6 +5,7 @@ import { ExternalLink } from "lucide-react";
 import { Button, buttonVariants } from "@/components/button";
 import { Card, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/card";
 import { RecordedTiers, TulsaCrosslink } from "@/components/booking-section";
+import { SeasonFeature } from "@/components/astrology/season-feature";
 import { Container } from "@/components/container";
 import { NewsletterForm } from "@/components/newsletter-form";
 import { CATEGORY_LABELS, GuideMeta } from "@/components/guide-meta";
@@ -12,6 +13,8 @@ import { ArrowLink } from "@/components/page-parts";
 import { ReviewsSection } from "@/components/reviews-section";
 import { ScrollOnHash } from "@/components/scroll-on-hash";
 import { ReadingServiceSchema } from "@/components/structured-data";
+import { getSignContent } from "@/lib/astrology/content";
+import { allSeasons } from "@/lib/astrology/signs";
 import { listGuides } from "@/lib/content";
 import { HOME as C } from "@/lib/content/home";
 import { CONTACT_EMAIL, SITE_LIVE_MODE, SOCIALS, TIKTOK_URL } from "@/lib/config";
@@ -52,6 +55,14 @@ const socialIcons = [
   { href: TIKTOK_URL, label: "TikTok", icon: "/images/tiktok-white-icon.png", external: true },
   { href: `mailto:${CONTACT_EMAIL}`, label: "Email", icon: "/images/email-white-icon.png", external: false },
 ];
+
+// The season card's choices. The words come from that year's section on the sign
+// page, or from the sign itself when the year isn't written yet.
+const SEASONS = allSeasons().map((s) => {
+  const { fm, years } = getSignContent(s.slug);
+  return { ...s, blurb: (s.year > 2026 && years.find((y) => y.fm.year === s.year)?.fm.summary) || fm.inShort };
+});
+const BUILT_AT = Date.now();
 
 export default function Home() {
   const guides = listGuides("guides").slice(0, 3);
@@ -125,6 +136,9 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      {/* THE SEASON: changes by itself, two weeks before each one starts. */}
+      <SeasonFeature seasons={SEASONS} builtAt={BUILT_AT} />
 
       {/* RECORDED: the primary offer. Keeps #book. */}
       <section id="book" className={`${fullBleed} scroll-mt-16 ${sectionPadding}`} style={{ backgroundColor: "#faf8f6" }}>

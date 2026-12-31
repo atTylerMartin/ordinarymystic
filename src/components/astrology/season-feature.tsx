@@ -9,11 +9,12 @@ const noop = () => () => {};
 const minute = () => Math.floor(Date.now() / 6e4) * 6e4;
 
 /** The home page's season card. It moves to the next sign by itself two weeks
- * before that season starts. The site is static, so the browser decides, and
- * with no season to show it leaves nothing behind. */
-export function SeasonFeature({ seasons }: { seasons: (FeatureSeason & { blurb: string })[] }) {
-  const now = useSyncExternalStore(noop, minute, () => 0);
-  const pick = now ? pickSeason(seasons, now) : null;
+ * before that season starts. The page is built with the season of the day it was
+ * built (`builtAt`), then the browser goes by today's date. With no season to
+ * show it leaves nothing behind. */
+export function SeasonFeature({ seasons, builtAt }: { seasons: (FeatureSeason & { blurb: string })[]; builtAt: number }) {
+  const now = useSyncExternalStore(noop, minute, () => builtAt);
+  const pick = pickSeason(seasons, now);
   if (!pick) return null;
   const f = seasons.find((s) => s.start === pick.featured.start)!;
   const upcoming = Date.parse(f.start) > now;

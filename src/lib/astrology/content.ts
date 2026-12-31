@@ -41,6 +41,8 @@ export type YearFrontmatter = {
   year: number;
   heading: string;
   summary: string;
+  /** Said before the section, for one that was written at the time. */
+  note?: string;
   dates?: KeyDate[];
   /** One entry per rising sign, by slug. */
   rising?: Record<string, string>;

@@ -42,7 +42,7 @@ Saturn and Neptune are not planets that tend toward spectacle. Saturn rules time
 
 Their conjunction is rare. It happens once every thirty-six years or so. The last one was in 1989, in Capricorn, a sign of institutions, governance, established order. That year the Berlin Wall came down. The Soviet Union was coming apart. The conjunction in Capricorn brought the dissolution of structures, the collapse of what had seemed permanent. The symbolism, in retrospect, was almost embarrassingly on the nose.
 
-In Aries the questions are different. [Aries](/guides/aries-season-26) is the sign of the individual: identity, initiative, the will to act. What does the tension between Saturnian reality and Neptunian dissolution look like in the territory of selfhood? What does it mean to commit to something that you can't fully see? What does it mean to have a vision that keeps confronting its own limits?
+In Aries the questions are different. [Aries](/astrology/signs/aries#2026) is the sign of the individual: identity, initiative, the will to act. What does the tension between Saturnian reality and Neptunian dissolution look like in the territory of selfhood? What does it mean to commit to something that you can't fully see? What does it mean to have a vision that keeps confronting its own limits?
 
 These aren't abstract questions. The last year and a half has provided the lived version: plans made in good faith and revised, expectations set and revised again, the insistence that something was certain giving way to the acknowledgment that it wasn't. Both planets in the first degrees of Aries, both of them retreating, both of them returning. The shape of the approach has had something in it of the dynamic itself.
 

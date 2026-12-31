@@ -96,6 +96,7 @@ export function seasonRange(s: Season): string {
 
 export type FeatureSeason = {
   slug: string;
+  year: number;
   name: string;
   glyph: string;
   start: string;
@@ -106,8 +107,9 @@ export type FeatureSeason = {
 /** Every dated season, in order, for the home page feature. */
 export function allSeasons(): FeatureSeason[] {
   return SIGNS.flatMap((sign) =>
-    Object.values(DATA[sign.slug] ?? {}).map((s) => ({
+    Object.entries(DATA[sign.slug] ?? {}).map(([year, s]) => ({
       slug: sign.slug,
+      year: Number(year),
       name: sign.name,
       glyph: sign.glyph,
       start: s.start,

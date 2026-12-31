@@ -5,6 +5,7 @@ import { Breadcrumbs } from "@/components/breadcrumbs";
 import { buttonVariants } from "@/components/button";
 import { ElementGrid } from "@/components/astrology/element-grid";
 import { AstrologyOffer, KeyDates, Placements, RisingList, SignPager, SubHeading } from "@/components/astrology/parts";
+import { OpenOnHash } from "@/components/astrology/open-on-hash";
 import { SeasonWheel } from "@/components/astrology/season-wheel";
 import { SignBars } from "@/components/astrology/sign-bars";
 import { YearSections } from "@/components/astrology/year-sections";
@@ -73,6 +74,7 @@ function Year({ slug, year }: { slug: string; year: SignYear }) {
 
   return (
     <>
+      {fm.note && <p className="max-w-3xl border-l-2 border-slate-300 pl-4 text-sm leading-relaxed text-slate-600">{fm.note}</p>}
       <Html md={year.body} />
       {sky && (
         <section className="space-y-3">
@@ -139,6 +141,7 @@ export default async function SignPage({ params }: { params: Promise<Params> }) 
 
   return (
     <article className="space-y-10">
+      <OpenOnHash />
       <AstrologyArticleSchema
         path={`/astrology/signs/${slug}`}
         headline={fm.title}
