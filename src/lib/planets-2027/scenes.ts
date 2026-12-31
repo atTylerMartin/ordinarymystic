@@ -29,13 +29,19 @@ export const SCENES: Scene[] = [
   {
     id: "map",
     ch: 0,
-    head: "The stage",
+    head: "The theater",
     text: "That's Earth in the center, with the twelve signs around the outside. Everybody walks counterclockwise, each in their own lane, from the Moon up close to Saturn way out at the edge.",
+  },
+  {
+    id: "stage",
+    ch: 0,
+    head: "Your rising sign is the stage",
+    text: "It's the environment, it's the ambiance, and that's where most people stop. But now we bring in the players.",
   },
   {
     id: "cast",
     ch: 0,
-    head: "The cast",
+    head: "The players",
     text: "Saturn's the teacher, and he's still learning the job. Jupiter helps everybody get better at things. Mercury is the student, Venus knows what she wants, and Mars is headed back to training camp.",
   },
   {
@@ -151,8 +157,8 @@ export const SCENES: Scene[] = [
     at: "2027-06-15T07:29:00.000Z",
     b: ["Uranus", "Neptune", "Pluto"],
     kind: "season",
-    head: "The stage is moving too",
-    text: "Uranus, Neptune, and Pluto aren't in the cast. They're more like the stage itself, shifting very slowly under everybody, and they spend June and early July in a neat little triangle.",
+    head: "The scenery is moving too",
+    text: "Uranus, Neptune, and Pluto aren't in the cast. They're more like the scenery, shifting very slowly behind everybody, and they spend June and early July in a neat little triangle.",
     signs: [0, 2, 10],
     lines: [["Neptune", "Uranus", "sextile"], ["Neptune", "Pluto", "sextile"], ["Pluto", "Uranus", "trine"]],
   },

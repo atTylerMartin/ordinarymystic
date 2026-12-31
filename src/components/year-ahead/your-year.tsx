@@ -30,6 +30,8 @@ export type YourYearLinks = {
 
 const planetName = (p: Planet) => (p === "Sun" || p === "Moon" ? `The ${p}` : p);
 
+const inLine = (p: Planet) => planetName(p).replace("The", "the");
+
 /** What to read, in order, with one entry per link however many reasons there are for it. */
 function reading(links: YourYearLinks, picks: Record<Pick, number>, age: number): Read[] {
   const [before, after] = [planetForAge(picks.rising, age - 1), planetForAge(picks.rising, age)];
@@ -44,10 +46,10 @@ function reading(links: YourYearLinks, picks: Record<Pick, number>, age: number)
   const sign = (i: number, why: string) =>
     add(links.signs[i], links.hasSignPages ? `${SIGN_NAMES[i]} in 2027` : `${SIGN_NAMES[i]} rising in 2027`, why);
 
-  if (before === after) planet(before, "your Time Lord all year");
+  if (before === after) planet(before, "your Time Lord, in the lead all year");
   else {
-    planet(before, "your Time Lord until your birthday");
-    planet(after, "your Time Lord from your birthday on");
+    planet(before, "your Time Lord, in the lead until your birthday");
+    planet(after, "your Time Lord, in the lead from your birthday on");
   }
   sign(picks.rising, "your rising sign");
   if (picks.sun >= 0) sign(picks.sun, "your Sun sign");
@@ -93,7 +95,7 @@ export function YourYear({ links }: { links: YourYearLinks }) {
 
   // Screen readers hear the answer once the slider settles, not at every stop along the way.
   const summary = years
-    .map((y) => `${y.when}: ${y.house.ordinal} house year, Time Lord ${y.planet}.`)
+    .map((y) => `${y.when}: ${y.house.ordinal} house year, with ${inLine(y.planet)} in the lead.`)
     .join(" ");
   useEffect(() => {
     if (!summary) return;
@@ -196,7 +198,10 @@ export function YourYear({ links }: { links: YourYearLinks }) {
 
       {ready ? (
         <div data-yy="result" className="mt-7">
-          <ol className="grid gap-3 md:grid-cols-2">
+          <p className="font-heading text-xl font-bold text-slate-900">
+            {C.stage}: {SIGN_NAMES[picks.rising]} rising
+          </p>
+          <ol className="mt-3 grid gap-3 md:grid-cols-2">
             {years.map((y) => (
               <li key={y.at} className="rounded-xl bg-[#2d2a4a] p-5 text-slate-200 sm:p-6">
                 <p className="text-sm">{y.when}</p>
@@ -205,8 +210,9 @@ export function YourYear({ links }: { links: YourYearLinks }) {
                 </p>
                 <p className="mt-1 text-base">{y.house.topic}</p>
                 <p className="mt-3 text-base">
-                  Your Time Lord:{" "}
-                  <strong className="font-semibold text-[#e6c78c]">{planetName(y.planet)}</strong>
+                  {C.lead}:{" "}
+                  <strong className="font-semibold text-[#e6c78c]">{inLine(y.planet)}</strong>, your
+                  Time Lord
                 </p>
               </li>
             ))}

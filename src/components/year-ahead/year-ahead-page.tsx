@@ -130,7 +130,11 @@ export function YearAheadPage() {
       {/* YOUR PART */}
       <Band id="your-2027" bg="#ffffff">
         <H2>{C.picker.title}</H2>
-        <p className={cn(lede, "mb-7")}>{C.picker.body}</p>
+        <div className="mb-7 mt-4 max-w-2xl space-y-4 text-lg leading-relaxed text-slate-700">
+          {C.picker.body.map((p) => (
+            <p key={p}>{p}</p>
+          ))}
+        </div>
         <YourYear links={yourYearLinks()} />
       </Band>
 

@@ -127,7 +127,7 @@ export const YEAR_AHEAD = {
   rising: {
     title: "2027 for your rising sign",
     body: [
-      "Find your rising sign here, and if you only know your Sun sign, that's okay! Your rising sign is whatever sign was coming up in the east when you were born, so you need your birth time to find it. You might have to dig out your birth certificate or text your mom.",
+      "This is where we set the stage. Your rising sign tells you which part of your life each planet walks into this year, so find yours here, and if you only know your Sun sign, that's okay! Your rising sign is whatever sign was coming up in the east when you were born, so you need your birth time to find it. You might have to dig out your birth certificate or text your mom.",
       "Here's what to look for. Jupiter always lands right where Mars got started, so for every sign, the part of life that got messy in the winter is the part that gets some help in late July. Chris Brennan and Austin Coppock talk about that one on The Astrology Podcast, and I think it's one of the most useful things to know about this year.",
     ],
     links: [
@@ -212,17 +212,25 @@ export const YEAR_AHEAD = {
 
   picker: {
     title: "Find your part in 2027",
-    body: "Astrologers have been doing this one for about 2,000 years. Every birthday hands your year over to one part of your life and one planet, and they call that planet your Time Lord, which sounds like Doctor Who. Pick your rising sign, slide to the age you're turning, and I'll show you who you've got and what I'd read first.",
+    // The frame is Tyler's (Dec 30, 2026): the rising sign is the stage, the seven planets are
+    // the players, and the Time Lord has the lead. Uranus, Neptune, and Pluto are the scenery,
+    // and the wheel is the theater, so "the stage" only ever means the rising sign.
+    body: [
+      "Your rising sign sets the stage. It's the environment, it's the ambiance, and that's where most people stop. But now we bring in the players, and every birthday, one of those seven planets gets the lead role in your year.",
+      "Astrologers call that planet your Time Lord, which sounds like Doctor Who, and they've been doing this for about 2,000 years. Pick your rising sign, slide to the age you're turning, and I'll show you who's got the lead and what I'd read first.",
+    ],
+    stage: "Your stage",
+    lead: "In the lead",
     noTime: "Don't know your rising sign?",
     empty: "Pick your rising sign, and your year shows up right here.",
     next: "What I'd read first",
     privacy: "This stays on the page. It isn't saved or sent anywhere.",
-    fromPlanets: "Find out which planet you're following",
+    fromPlanets: "Find out who has the lead in your year",
   },
 
   planets: {
     title: "The seven planets in 2027",
-    body: "Astrologers have been counting the Sun and Moon as planets for a very long time, so that's how we get to seven. Everybody has all of them somewhere in their chart. If one of them rules your rising sign, or it's your planet for the year, that's the one I'd read first.",
+    body: "That's the stage, so now let's meet the players. Astrologers have been counting the Sun and Moon as planets for a very long time, so that's how we get to seven. Everybody has all of them somewhere in their chart. If one of them rules your rising sign, or has the lead role in your year, that's the one I'd read first.",
     list: [
       {
         name: "Mercury",
@@ -302,7 +310,7 @@ export const YEAR_AHEAD = {
         question: "What keeps you steady when everything's moving at once?",
       },
     ],
-    outer: "Uranus, Neptune, and Pluto are in there, too, and I treat them like the stage everybody else is standing on. All three changed signs in the last few years, and none of them changes signs in 2027, so at least the stage is holding still.",
+    outer: "Uranus, Neptune, and Pluto are in there, too, and I treat them like the scenery behind everybody else. All three changed signs in the last few years, and none of them changes signs in 2027, so at least nobody's swapping out the scenery in the middle of the show.",
   },
 
   calendar: {
@@ -342,7 +350,7 @@ export const YEAR_AHEAD = {
     {
       id: "which-sign",
       question: "Should I read my Sun sign or my rising sign?",
-      answer: "Read your rising sign if you know it. I'm a Pisces, and when I look at my own year, I read Leo. Your rising sign sets up which part of your life each planet is moving through, and that's what these sections are about.",
+      answer: "Read your rising sign if you know it. I'm a Pisces, and when I look at my own year, I read Leo. Your rising sign sets the stage, so it tells you which part of your life each planet is moving through, and that's what these sections are about.",
     },
     {
       id: "no-time",

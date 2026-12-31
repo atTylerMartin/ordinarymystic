@@ -229,7 +229,7 @@ export function YearAheadSchema() {
             thumbnailUrl: `${SITE_URL}/images/2027/planets-video.webp`,
             contentUrl: `${SITE_URL}/videos/planets-2027.mp4`,
             uploadDate: `${YEAR_AHEAD_PUBLISHED}T12:00:00-06:00`,
-            duration: "PT5M50S",
+            duration: "PT5M58S",
           },
         ],
       }}
