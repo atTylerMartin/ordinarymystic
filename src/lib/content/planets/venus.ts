@@ -108,6 +108,7 @@ export const venus: PlanetContent = {
         "If Venus is your Time Lord for any part of 2027, I'd take it as a year to give what you value a real shape. That might be a commitment, a budget, a room, or a piece of work with your name on it. May is a good time to check your speed, and October is a good time to look honestly at how it's going.",
         "To see where that happens for you, find Aries, Leo, Virgo, and Libra in your chart. Those are the houses where her big conversations take place.",
       ],
+      people: ["eilish", "streisand", "paltrow"],
     },
     {
       year: 2026,

@@ -8,6 +8,7 @@ import { NewsletterForm } from "@/components/newsletter-form";
 import { ArrowLink } from "@/components/page-parts";
 import { AgeTable } from "@/components/planets/age-table";
 import { DignityWheel, STANDING } from "@/components/planets/dignity-wheel";
+import { FamousLords } from "@/components/planets/famous-lords";
 import { PlanetArt } from "@/components/planets/planet-art";
 import { isLive, LiveLink, Rich } from "@/components/planets/rich";
 import { MoonList, shortDate, SignList, YearBar } from "@/components/planets/year-sky";
@@ -180,6 +181,9 @@ function YearBody({ planet, entry }: { planet: PlanetContent; entry: PlanetYear 
           </div>
         ) : null}
       </div>
+      {entry.people?.length ? (
+        <FamousLords planet={planet} year={year} people={entry.people} />
+      ) : null}
       <div className="mt-10 rounded-2xl bg-white p-5 shadow-sm sm:p-6">
         <h3 className="font-heading text-xl font-bold text-slate-900">
           {isMoon ? `Every new and full moon in ${year}` : `${planet.name} by sign in ${year}`}

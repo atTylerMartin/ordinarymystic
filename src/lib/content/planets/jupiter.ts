@@ -107,6 +107,7 @@ export const jupiter: PlanetContent = {
         "If Jupiter is your Time Lord for any part of 2027, I'd take it as a year to grow by getting better at it. The first half is for believing in the thing, and the second half is for the practice, the edits, and the boring parts that make it good.",
         "To see where that happens for you, find Leo and Virgo in your chart. He moves from one of those houses to the next one in July, and you may feel the subject change.",
       ],
+      people: ["cher", "springsteen", "serena"],
       credit:
         "The idea of Jupiter in Virgo cleaning up after Mars also comes up in [Chris Brennan and Austin Coppock's 2027 forecast](https://theastrologypodcast.com/transcripts/tap-ep-562-transcript-2027-year-ahead-astrology-forecast/).",
     },

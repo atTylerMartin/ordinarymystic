@@ -109,6 +109,7 @@ export const mars: PlanetContent = {
         "If Mars is your Time Lord for any part of 2027, the lesson I'd take is to put your energy where it's worth the fight. Use the winter to find out what isn't working, and save your big push for the fall, when he's in much better shape.",
         "To see where that happens for you, find Leo, Virgo, Libra, and Scorpio in your chart. He spends most of the year moving through those four houses.",
       ],
+      people: ["springsteen", "cher", "streisand"],
       credit:
         "The idea of Jupiter in Virgo cleaning up after Mars also comes up in [Chris Brennan and Austin Coppock's 2027 forecast](https://theastrologypodcast.com/transcripts/tap-ep-562-transcript-2027-year-ahead-astrology-forecast/).",
     },

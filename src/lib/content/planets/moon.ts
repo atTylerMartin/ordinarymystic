@@ -93,6 +93,7 @@ export const moon: PlanetContent = {
         "If the Moon is your Time Lord for any part of 2027, the lesson I'd take is to find your footing while things are still moving. Pick a couple of things that stay the same every week, like a walk, a meal, or a phone call, and let the rest shift around them.",
         "To see where that happens for you, find Cancer in your chart, and then look for the houses with Aquarius, Virgo, and Leo, since that's where most of this year's eclipses land.",
       ],
+      people: ["obama", "hanks"],
     },
     {
       year: 2026,

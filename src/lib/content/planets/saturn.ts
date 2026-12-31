@@ -109,6 +109,7 @@ export const saturn: PlanetContent = {
         "If Saturn is your Time Lord for any part of 2027, the lesson I'd take is to build something that holds up in real life. Pick one thing. Find out in the spring what it's going to take, use August to fix what isn't working, and let the fall show you what's solid.",
         "To see where that happens for you, find Aries in your chart, since he spends the whole year in that house. Libra is worth a look too, because that's where everybody stands when they face him.",
       ],
+      people: ["whoopi", "dylan", "serena"],
     },
     {
       year: 2026,

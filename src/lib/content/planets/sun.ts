@@ -106,6 +106,7 @@ export const sun: PlanetContent = {
         "To see where that happens for you, find Leo in your chart first. After that, look at Aries, Virgo, and Libra, where he has his biggest meetings.",
         "And if you have a planet between about 18 and 21 Leo, it gets some extra company. The August 2026 eclipse, the end of Mars's retrograde on April 1, and that August 11 meeting all land within a few degrees of each other.",
       ],
+      people: ["obama", "hanks", "clooney"],
     },
     {
       year: 2026,

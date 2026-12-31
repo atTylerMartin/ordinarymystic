@@ -274,6 +274,9 @@ first. Implementing sessions start here. Nothing personal or financial goes in t
   retrograde dates in the copy against `sky.ts`.
 - **Links to pages that don't exist yet** (a sign page, say) show as plain text until the page
   is in `routes.ts`. Use `[label](/path)` in the copy, or `LiveLink`.
+- **Famous people** are listed by id in a year's `people` and kept in `people.ts`: living, AA
+  Rodden rating only. The page counts their Time Lords, and the build fails on a wrong one.
+  Say who their Time Lord is and nothing about what will happen to them.
 - `/planets` is a short address for `/astrology/2027`, not for these pages.
 
 ## Sign pages (/astrology/signs/<sign>)

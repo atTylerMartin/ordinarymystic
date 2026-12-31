@@ -6,6 +6,7 @@
 // Copy may use [label](/path) and **bold**. An internal link to a page that
 // isn't registered in routes.ts yet renders as plain text.
 
+import type { PersonId } from "./people";
 import type { SignName } from "@/lib/zodiac";
 
 export type PlanetSlug =
@@ -34,6 +35,8 @@ export type PlanetYear = {
   /** Central time. `date` is ISO; `end` makes it a range. */
   dates: { date: string; end?: string; text: string }[];
   timeLord: string[];
+  /** Famous people who have this Time Lord in this year. See people.ts for the rules. */
+  people?: PersonId[];
   credit?: string;
 };
 

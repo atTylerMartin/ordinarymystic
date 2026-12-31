@@ -106,6 +106,7 @@ export const mercury: PlanetContent = {
         "If Mercury's your Time Lord for any part of 2027, the lesson I'd take is to put words and structure to what you already know. February is for getting organized, August is for saying it out loud, and the fall is for seeing whether it holds up.",
         "To see where that happens for you, find Aquarius, Gemini, Virgo, and Libra in your chart. Those are the houses where Mercury spends his most important weeks this year.",
       ],
+      people: ["clooney", "paltrow", "eilish"],
       credit:
         "Reading these years as a bridge from water to air is something [Chris Brennan and Austin Coppock talk about in their 2027 forecast](https://theastrologypodcast.com/transcripts/tap-ep-562-transcript-2027-year-ahead-astrology-forecast/).",
     },
