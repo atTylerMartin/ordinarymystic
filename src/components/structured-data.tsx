@@ -237,25 +237,33 @@ export function YearAheadSchema() {
   );
 }
 
-/** Article for a registered astrology page that isn't a markdown guide. `published` is the
- * day the page really went live. */
-export function AstrologyArticleSchema({ path, published }: { path: string; published: string }) {
-  const route = getRoute(path);
-  const url = `${SITE_URL}${path}`;
+/** Article for a page under /astrology. `published` is the day it really went up. */
+export function AstrologyArticleSchema(p: {
+  path: string;
+  headline: string;
+  description: string;
+  published: string;
+  updated: string;
+  image?: string;
+  keywords?: string[];
+}) {
+  const url = `${SITE_URL}${p.path}`;
   return (
     <JsonLd
       data={{
         "@context": "https://schema.org",
         "@type": "Article",
         "@id": `${url}#article`,
-        headline: route.title,
-        description: route.description,
-        datePublished: published,
-        dateModified: route.updated,
+        headline: p.headline,
+        description: p.description,
+        datePublished: p.published,
+        dateModified: p.updated,
         author: { "@id": PERSON_ID },
         publisher: { "@id": ORG_ID },
         mainEntityOfPage: url,
-        image: `${SITE_URL}${OG_DEFAULT.url}`,
+        image: `${SITE_URL}${p.image ?? OG_DEFAULT.url}`,
+        keywords: p.keywords?.join(", "),
+        articleSection: "astrology",
       }}
     />
   );

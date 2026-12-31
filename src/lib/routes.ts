@@ -273,21 +273,22 @@ const guideRoutes: RouteEntry[] = guides.map((g) => ({
   audience: "students",
 }));
 
-// The planet pages come from src/lib/content/planets. They sit under /astrology once that
-// page is registered.
+// The planet pages come from src/lib/content/planets.
+const planetsIndex: RouteEntry = {
+  path: "/astrology/planets",
+  label: "Planets",
+  title: "The Seven Planets in Astrology and What They Mean",
+  description:
+    "The seven traditional planets in plain English: what each one means, the signs it rules, and how to find the one that's running your year.",
+  priority: 0.8,
+  changeFrequency: "monthly",
+  updated: PLANETS.reduce((latest, p) => (p.updated > latest ? p.updated : latest), ""),
+  parent: "/",
+  audience: "all",
+};
+
 const planetRoutes: RouteEntry[] = [
-  {
-    path: "/astrology/planets",
-    label: "Planets",
-    title: "The Seven Planets in Astrology and What They Mean",
-    description:
-      "The seven traditional planets in plain English: what each one means, the signs it rules, and how to find the one that's running your year.",
-    priority: 0.8,
-    changeFrequency: "monthly",
-    updated: PLANETS.reduce((latest, p) => (p.updated > latest ? p.updated : latest), ""),
-    parent: staticRoutes.some((r) => r.path === "/astrology") ? "/astrology" : "/",
-    audience: "all",
-  },
+  planetsIndex,
   ...PLANETS.map(
     (p): RouteEntry => ({
       path: `/astrology/planets/${p.slug}`,
@@ -309,6 +310,9 @@ export const routes: RouteEntry[] = [
   ...toolRoutes,
   ...guideRoutes,
 ];
+
+// The planets sit under /astrology once that page is registered.
+if (routes.some((r) => r.path === "/astrology")) planetsIndex.parent = "/astrology";
 
 export function getRoute(path: string): RouteEntry {
   const route = routes.find((r) => r.path === path);
