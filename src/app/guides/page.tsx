@@ -1,24 +1,23 @@
 import Link from "next/link";
-import { listGuides, type Guide } from "@/lib/content";
+import { ARCHIVE_KICKER, listGuides, type Guide } from "@/lib/content";
 import { Card, CardDescription, CardHeader, CardTitle } from "@/components/card";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { CATEGORY_LABELS, GuideMeta } from "@/components/guide-meta";
+import { YearAheadCard } from "@/components/year-ahead/year-ahead-card";
 import { SIGNS } from "@/lib/astrology/signs";
 import { pageMetadata } from "@/lib/metadata";
 
 export const metadata = pageMetadata("/guides");
 
-const SEASON_ARCHIVE = "Season archive";
-
 function groupGuides(guides: Guide[]) {
-  const archive = guides.filter((g) => g.frontmatter.kicker === SEASON_ARCHIVE);
-  const current = guides.filter((g) => g.frontmatter.kicker !== SEASON_ARCHIVE);
+  const archive = guides.filter((g) => g.frontmatter.kicker === ARCHIVE_KICKER);
+  const current = guides.filter((g) => g.frontmatter.kicker !== ARCHIVE_KICKER);
   return [
     ...(["tarot", "astrology", "general-spirituality"] as const).map((category) => ({
       heading: CATEGORY_LABELS[category],
       guides: current.filter((g) => g.frontmatter.category === category),
     })),
-    { heading: SEASON_ARCHIVE, guides: archive },
+    { heading: ARCHIVE_KICKER, guides: archive },
   ].filter((group) => group.guides.length > 0);
 }
 
@@ -39,17 +38,10 @@ export default function GuidesIndexPage() {
         </p>
       </header>
 
-      <Link href="/astrology/2027" className="group block">
-        <div className="rounded-2xl bg-gradient-to-br from-[#151326] to-[#213752] p-6 text-white sm:p-8">
-          <h2 className="font-heading text-2xl font-black tracking-tight underline-offset-4 group-hover:underline">
-            Your 2027 year ahead
-          </h2>
-          <p className="mt-2 max-w-2xl text-base leading-relaxed text-slate-200">
-            Every retrograde and eclipse, all twelve rising signs, a short video, and a wheel that
-            shows where the planets are on any day of the year.
-          </p>
-        </div>
-      </Link>
+      <YearAheadCard
+        title="Your 2027 year ahead"
+        body="Every retrograde and eclipse, all twelve rising signs, a short video, and a wheel that shows where the planets are on any day of the year."
+      />
 
       <section className="space-y-4">
         <h2 className="font-heading text-xl font-bold tracking-tight text-slate-900">

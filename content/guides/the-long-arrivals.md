@@ -4,6 +4,7 @@ date: "2026-01-02"
 updated: "2026-04-20"
 description: "Three outer planets changed signs in 2025 and then retreated. In 2026, they come back to stay. Here's what's actually moving in the sky this year."
 category: "astrology"
+kicker: "From the archive"
 tags:
   - saturn
   - neptune

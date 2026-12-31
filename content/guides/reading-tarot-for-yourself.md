@@ -55,6 +55,8 @@ Self-reading is genuinely harder. It requires a kind of discipline that reading 
 
 That discipline is worth developing. The practice of reading for yourself, done carefully, is one of the more honest forms of self-examination available, precisely because it requires you to hold something you didn't choose and ask what it might be saying. That's the core of what tarot does. You just have to work harder to not undo it.
 
+If you'd like to practice when your cards aren't with you, I made [Digital Tarot](https://digitaltarot.app), which is a free deck you can shuffle and pull from on your phone.
+
 The question isn't whether you can read for yourself. The question is whether you're willing to be surprised by what you see.
 
 If you want a reading without the blind spots, [book a session](/tulsa-tarot-reading).

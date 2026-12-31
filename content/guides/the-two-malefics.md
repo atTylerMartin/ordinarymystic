@@ -4,6 +4,7 @@ date: "2026-04-19"
 updated: "2026-04-19"
 description: "Mars and Saturn meet at 7 degrees Aries. What the conjunction of the two traditional malefics reveals about force, limit, and the cost of action."
 category: "astrology"
+kicker: "From the archive"
 tags:
   - mars
   - saturn

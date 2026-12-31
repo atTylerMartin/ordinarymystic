@@ -148,7 +148,7 @@ export function YourYear({ links }: { links: YourYearLinks }) {
         ))}
       </div>
       <p className="mt-2">
-        <ArrowLink href="/guides/why-birth-time">{C.noTime}</ArrowLink>
+        <ArrowLink href="/guides/why-birth-time#find-your-rising-sign">{C.noTime}</ArrowLink>
       </p>
 
       <div className="mt-5 max-w-2xl">

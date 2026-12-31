@@ -4,6 +4,7 @@ date: "2026-04-22"
 updated: "2026-04-22"
 description: "A ten-card collective reading on burnout: what's driving it, why it feels permanent, and what the cards say is on the other side."
 category: "tarot"
+kicker: "From the archive"
 tags:
   - burnout
   - collective-reading

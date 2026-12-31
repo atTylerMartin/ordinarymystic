@@ -11,7 +11,7 @@ export type GuideFrontmatter = {
   updated: string;
   description: string;
   category: "tarot" | "astrology" | "general-spirituality";
-  /** e.g. "Season archive"; defaults to the category label. */
+  /** Defaults to the category label. ARCHIVE_KICKER files the guide under the archive. */
   kicker?: string;
   subcategory?: string;
   tags?: string[];
@@ -32,6 +32,10 @@ export type GuideFrontmatter = {
   sources?: string[];
   wing: "guides" | "lessons";
 };
+
+/** A guide about a moment that has passed. It keeps its text and address, sits last on
+ * /guides, and opens with a note that points to the current year. */
+export const ARCHIVE_KICKER = "From the archive";
 
 export type Guide = {
   slug: string;

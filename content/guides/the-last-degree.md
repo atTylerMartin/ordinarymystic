@@ -4,6 +4,7 @@ date: "2026-04-18"
 updated: "2026-04-20"
 description: "Uranus at 29 degrees Taurus sits on the threshold between eras. What the anaretic degree reveals about endings we didn't plan for."
 category: "astrology"
+kicker: "From the archive"
 tags:
   - uranus
   - taurus

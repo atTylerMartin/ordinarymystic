@@ -60,7 +60,7 @@ Don't bounce between modern, Vedic, and Hellenistic. Pick one and go deep. I stu
 Sun (identity), Moon (emotional processing), and Rising (how you move through the world). Master those before you touch anything else.
 
 **4. Kill the superstition.**
-You don't have to be gifted your [first deck](/guides/what-a-tarot-deck-is-for). You don't need to shuffle three times with your left hand. If a ritual helps you feel grounded, use it. If it's just gatekeeping, throw it out.
+You don't have to be gifted your [first deck](/guides/what-a-tarot-deck-is-for). You don't even have to own one yet, since [Digital Tarot](https://digitaltarot.app) is free and works in your browser. You don't need to shuffle three times with your left hand. If a ritual helps you feel grounded, use it. If it's just gatekeeping, throw it out.
 
 **5. Leave the guilt at the door.**
 I still go to an Episcopal church every Sunday. My faith is central to my life. The Wise Men followed the stars. God, as far as I can tell, is a fan of symbols; the Bible is packed with them. Astrology is just another tool for reading the universe God built.

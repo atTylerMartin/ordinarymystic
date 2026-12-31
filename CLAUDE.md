@@ -188,7 +188,7 @@ first. Implementing sessions start here. Nothing personal or financial goes in t
 - **`FaqSchema` renders on `/faq` only**, built from every item in `faq.ts`; it is the
   site's one `FAQPage`. Other pages show a visible FAQ with `FaqList` and
   `faqItems(ids)`, and no schema. Add a question to `faq.ts` and reference its `id`.
-- **Nav and footer** render from `nav.ts`: Readings, Guides, About, For Readers (points at
+- **Nav and footer** render from `nav.ts`: Readings, Astrology, Guides, About, For Readers (points at
   `/tools` until `/for-readers` exists), Newsletter, and the Book button
   to `/readings/recorded`. Below `lg` the links sit in `MobileNav`.
 - **Testimonials** load client-side (`ReviewsSection`, with `limit`, `fullBleed` and
@@ -226,7 +226,8 @@ first. Implementing sessions start here. Nothing personal or financial goes in t
 - **Frontmatter** (`GuideFrontmatter`): required `title`, `date`, `updated`,
   `description`, `category` (`tarot` | `astrology` | `general-spirituality`),
   `wing` (`guides` | `lessons`). Optional `kicker` (defaults to the category
-  label; the season forecasts use "Season archive"), `tags`, `planets`,
+  label; "From the archive", `ARCHIVE_KICKER`, files a guide about a past moment last on
+  `/guides` and opens it with a note to the current year), `tags`, `planets`,
   `signs`, `houses`, `cards` (keywords only, no taxonomy pages), `image` +
   `imageAlt`, the five `cta*` fields (defaults point at recorded readings and
   `/readings/recorded`, no prices; astrology guides set `ctaUrl` to

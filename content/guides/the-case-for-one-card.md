@@ -45,7 +45,7 @@ The first step is the question. Not a vague intention, not a mood, not "what do 
 
 A useful question is specific and personal. "What am I not seeing about this situation with [person]?" "What is the real obstacle here?" "Where is my attention most usefully placed right now?" These are questions with an actual subject and an actual angle. They can be answered.
 
-Pull the card. Look at the image before you look up anything. What's in it? What's the figure doing, and how do you feel about it? What's your first, unfiltered response? [Write it down](/tools) if that's useful. The meaning you construct from direct contact with the image will be more relevant to your actual situation than any general interpretation.
+Pull the card. (If your deck is in the other room, [Digital Tarot](https://digitaltarot.app) is a free one I made that works in your browser.) Look at the image before you look up anything. What's in it? What's the figure doing, and how do you feel about it? What's your first, unfiltered response? [Write it down](/tools) if that's useful. The meaning you construct from direct contact with the image will be more relevant to your actual situation than any general interpretation.
 
 Then, if you want to, check what you know or can find about the card's traditional meanings. Not to replace what you noticed, but to add to it. Sometimes there's a relevant layer you missed. Sometimes what you already thought is confirmed and sharpened. Neither outcome is wrong.
 

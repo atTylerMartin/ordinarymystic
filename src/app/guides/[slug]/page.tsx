@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { getGuide, listGuides, type GuideFrontmatter } from "@/lib/content";
+import Link from "next/link";
+import { ARCHIVE_KICKER, getGuide, listGuides, type GuideFrontmatter } from "@/lib/content";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { AuthorBox } from "@/components/author-box";
 import { Card } from "@/components/card";
 import { NewsletterForm } from "@/components/newsletter-form";
 import { GuideCta } from "@/components/guide-cta";
-import { CATEGORY_LABELS, GuideMeta } from "@/components/guide-meta";
+import { CATEGORY_LABELS, formatMonthYear, GuideMeta } from "@/components/guide-meta";
 import { ArticleSchema } from "@/components/structured-data";
 import { OG_DEFAULT, pageMetadata } from "@/lib/metadata";
 
@@ -59,6 +60,16 @@ export default async function GuidePage({ params }: { params: Promise<Params> })
           </p>
           <GuideMeta guide={guide} showPublished />
         </header>
+        {fm.kicker === ARCHIVE_KICKER && (
+          <p className="max-w-2xl rounded-xl border border-slate-200 bg-white p-4 text-base leading-relaxed text-slate-700">
+            I wrote this in {formatMonthYear(fm.date)}, and it&apos;s about what was going on then. If you&apos;re wondering
+            what&apos;s coming up, start with{" "}
+            <Link href="/astrology/2027" className="font-medium underline underline-offset-4">
+              your 2027 year ahead
+            </Link>
+            .
+          </p>
+        )}
       </div>
 
       {fm.image && (

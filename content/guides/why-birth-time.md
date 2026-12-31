@@ -1,7 +1,7 @@
 ---
 title: "Why Birth Time Matters in Astrology"
 date: "2026-01-28"
-updated: "2026-12-25"
+updated: "2026-12-31"
 description: "An accurate birth time changes everything in a chart reading. Learn why your rising sign, house placements, and timing techniques all depend on it."
 category: "astrology"
 tags:
@@ -75,6 +75,16 @@ Theologians use the German phrase *Sitz im Leben* ("setting in life") to describ
 If I had been born in India instead of Oklahoma, my Pisces core might be unchanged. But the context (the family structure, the cultural frameworks, the life paths available to me, the language I use to process the world) would make me nearly unrecognizable to my current self. The Ascendant captures that context with mathematical precision. The Sun does not.
 
 You cannot meaningfully interpret someone's life without their context. A chart built on the Sun alone is a story without a setting.
+
+<h2 id="find-your-rising-sign">How to Find Your Rising Sign</h2>
+
+If you've never looked up your rising sign, it only takes a few minutes, and it's free.
+
+1. **Get your birth time.** It's usually on the long version of your birth certificate. If yours doesn't have it, there's a list of places to ask a little further down this page.
+2. **Make a free chart.** [This one from Cafe Astrology](https://cafeastrology.com/free-natal-chart-report-whole-sign-houses.html) uses whole sign houses, the same way I do. Put in the date, the time, and the city where you were born.
+3. **Look for the word "Ascendant."** That's the other name for your rising sign, so whichever sign is next to it is yours.
+
+Once you have it, you can [find your part in 2027](/astrology/2027#your-2027), or read about [your rising sign](/astrology/signs).
 
 ## Why "Around 4 PM" Isn't Good Enough
 

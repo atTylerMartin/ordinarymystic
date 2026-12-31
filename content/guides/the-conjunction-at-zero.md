@@ -4,6 +4,7 @@ date: "2026-01-31"
 updated: "2026-04-19"
 description: "Saturn and Neptune meet at zero degrees Aries in February 2026. What the rare conjunction reveals about vision, structure, and commitment."
 category: "astrology"
+kicker: "From the archive"
 tags:
   - saturn
   - neptune

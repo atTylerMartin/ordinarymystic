@@ -70,8 +70,8 @@ export default function SignsPage() {
             <Link href="/astrology/2027" className="font-medium underline underline-offset-4">the 2027 page</Link>.{" "}
           </>
         )}
-        If you&apos;d like to know which sign is rising in your chart, start with{" "}
-        <Link href="/guides/why-birth-time" className="font-medium underline underline-offset-4">why your birth time matters</Link>.
+        If you&apos;d like to know which sign is rising in your chart, here&apos;s{" "}
+        <Link href="/guides/why-birth-time#find-your-rising-sign" className="font-medium underline underline-offset-4">how to find it</Link>.
       </p>
     </div>
   );

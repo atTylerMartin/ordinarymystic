@@ -53,7 +53,7 @@ The argument for reversals is that they add information. That's only true if you
 
 ## Choosing Your Framework
 
-Pick one of the three frameworks above. [Write it down](/guides/tarot-journal). Apply it to the next twenty cards you draw, regardless of whether it produces the reading you expected. Notice what it forces you to see that inversion-as-instinct would have overlooked.
+Pick one of the three frameworks above. [Write it down](/guides/tarot-journal). Apply it to the next twenty cards you draw, regardless of whether it produces the reading you expected. Notice what it forces you to see that inversion-as-instinct would have overlooked. If you want to do all twenty in one sitting, [Digital Tarot](https://digitaltarot.app) is a free deck I made for your browser, and its cards come up reversed too.
 
 The reversal system you choose matters less than the act of choosing one and holding to it. A reading where every reversal means "blockage" is more honest than a reading where reversals mean whatever makes the narrative cohere. The first is a system. The second is confirmation bias wearing a tarot-shaped costume.
 

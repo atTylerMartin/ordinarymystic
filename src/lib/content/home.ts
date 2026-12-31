@@ -19,6 +19,16 @@ export const HOME = {
   heroPrimary: { href: "/readings/recorded", label: "Book a recorded reading" },
   heroSecondary: { href: "/readings/live", label: "See live readings" },
 
+  // The free 2027 guide, under the season card.
+  yearAhead: {
+    title: "Your 2027 year ahead, for free",
+    body: "Pick your rising sign and your age, and you'll see what your year is about and which planet has the lead. There's also a wheel that shows where the planets are on any day of the year.",
+    links: [
+      { href: "/astrology/signs", label: "The twelve signs" },
+      { href: "/astrology/planets", label: "The seven planets" },
+    ],
+  },
+
   recorded: {
     kicker: RECORDED_COPY.kicker,
     title: RECORDED_COPY.title,
@@ -59,7 +69,7 @@ export const HOME = {
       },
       {
         title: "Digital tarot deck",
-        body: "A free desktop app to shuffle, pull and rearrange tarot cards. It is in beta and works on desktop only for now.",
+        body: "A free deck you can shuffle, pull, and rearrange right in your browser, on your phone or your computer.",
         href: DIGITAL_TAROT_APP_URL,
         cta: "Open the deck",
         external: true,

@@ -32,6 +32,7 @@ const BRANCHES = [
 ];
 
 const START = [
+  { href: "/guides/why-birth-time#find-your-rising-sign", label: "How to find your rising sign" },
   { href: "/guides/how-to-get-started", label: "How to get started" },
   { href: "/guides/why-birth-time", label: "Why your birth time matters" },
   { href: "/guides/how-to-read-a-birth-chart", label: "How to read a birth chart" },

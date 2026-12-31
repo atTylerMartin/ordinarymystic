@@ -17,6 +17,7 @@ export type NavLink = {
 
 export const NAV_LINKS: NavLink[] = [
   { href: "/readings", label: "Readings" },
+  { href: "/astrology", label: "Astrology" },
   { href: "/guides", label: "Guides" },
   { href: "/about", label: "About" },
   // Points at /tools until WP-7 creates /for-readers.

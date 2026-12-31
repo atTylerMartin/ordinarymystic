@@ -36,7 +36,7 @@ const guides = listGuides("guides");
 
 // ToolFrontmatter carries no date field, so this is hand-maintained; bump it
 // when a tool is added, removed, or its copy changes.
-const toolsUpdated = "2026-09-28";
+const toolsUpdated = "2026-12-31";
 
 const guidesUpdated = guides.reduce(
   (latest, g) => (g.frontmatter.updated > latest ? g.frontmatter.updated : latest),
@@ -52,7 +52,7 @@ const staticRoutes: RouteEntry[] = [
       "Online tarot readings with Ordinary Mystic. Recorded readings delivered as a personalized video walkthrough plus a written synthesis, and live one-on-one sessions over Zoom.",
     priority: 1,
     changeFrequency: "weekly",
-    updated: "2026-10-07",
+    updated: "2026-12-31",
     absoluteTitle: true,
     audience: "all",
   },

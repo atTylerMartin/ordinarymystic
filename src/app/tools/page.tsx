@@ -137,9 +137,9 @@ export default function ToolsIndexPage() {
             <CardHeader className="space-y-2 px-6 pt-4">
               <CardTitle>Digital Tarot</CardTitle>
               <CardDescription>
-                A free online desktop simulator app to shuffle, pull, and
-                rearrange Tarot cards. This website is in beta, and mobile view
-                is not currently supported.
+                A free tarot deck you can shuffle, pull, and rearrange right in
+                your browser, on your phone or your computer. It&apos;s still in
+                beta.
               </CardDescription>
               <p className="text-xs text-slate-500">
                 Free web app

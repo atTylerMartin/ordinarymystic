@@ -13,6 +13,7 @@ import { ArrowLink } from "@/components/page-parts";
 import { ReviewsSection } from "@/components/reviews-section";
 import { ScrollOnHash } from "@/components/scroll-on-hash";
 import { ReadingServiceSchema } from "@/components/structured-data";
+import { YearAheadCard } from "@/components/year-ahead/year-ahead-card";
 import { getSignContent } from "@/lib/astrology/content";
 import { allSeasons } from "@/lib/astrology/signs";
 import { listGuides } from "@/lib/content";
@@ -141,6 +142,20 @@ export default function Home() {
 
       {/* THE SEASON: changes by itself, two weeks before each one starts. */}
       <SeasonFeature seasons={SEASONS} builtAt={BUILT_AT} />
+
+      {/* THE YEAR: the free 2027 guide, and the sign and planet pages behind it. */}
+      <section className={`${fullBleed} bg-white py-10 sm:py-12`} aria-label="Your year in astrology">
+        <div className="mx-auto max-w-5xl px-4 sm:px-6">
+          <YearAheadCard title={C.yearAhead.title} body={C.yearAhead.body} />
+          <div className="mt-5 flex flex-wrap gap-x-8 gap-y-3">
+            {C.yearAhead.links.map((l) => (
+              <ArrowLink key={l.href} href={l.href}>
+                {l.label}
+              </ArrowLink>
+            ))}
+          </div>
+        </div>
+      </section>
 
       {/* RECORDED: the primary offer. Keeps #book. */}
       <section id="book" className={`${fullBleed} scroll-mt-16 ${sectionPadding}`} style={{ backgroundColor: "#faf8f6" }}>

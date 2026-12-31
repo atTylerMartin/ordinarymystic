@@ -37,6 +37,11 @@ body {
     BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
 
+/* Headings with an id are link targets, so keep them clear of the sticky header. */
+.prose-content h2[id] {
+  scroll-margin-top: 6rem;
+}
+
 .prose-content h2 {
   @apply mt-6 text-lg font-semibold text-slate-900;
 }

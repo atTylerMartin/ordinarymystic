@@ -55,6 +55,8 @@ It means being willing to say "that doesn't land" and move on. Not every card yo
 
 And it means [keeping a record](/guides/tarot-journal). [The journal](/tools) is where the pattern-recognition actually happens. A single card on a single morning is low-signal. A month of cards, a year of cards, the same image appearing again in a different season of your life: that accumulation is where something becomes visible.
 
+If you don't own a deck yet, you can still try all of this. I made [Digital Tarot](https://digitaltarot.app), which is free and works in your browser, so you can shuffle, pull a card, and see what you notice before you buy anything.
+
 ## Why the Frame Matters
 
 People sometimes push back on this framing because they worry it flattens the practice, makes it clinical, removes the sense of significance that makes them want to do it at all.
