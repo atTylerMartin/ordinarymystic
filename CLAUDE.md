@@ -295,7 +295,8 @@ first. Implementing sessions start here. Nothing personal or financial goes in t
 - **Tarot:** `cards` in `sign.md` is Tyler's to write. Nothing shows until he fills it in.
 - **The home page card** (`season-feature.tsx`) moves to the next sign 14 days before its
   season starts, in the browser, with no deploy.
-- **The Aries and Taurus 2026 sections** are guides from that spring, kept word for word. Their
+- **The Aries and Taurus 2026 sections** started as Tyler's own guides from that spring, reworked
+  into this page's style in December 2026 (his originals are in git history at `6b26007`). Their
   old addresses redirect in `vercel.json`.
 - `time-lord-calculator.tsx` isn't on any page; the 2027 page has its own picker.
 
