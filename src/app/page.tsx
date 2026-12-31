@@ -60,7 +60,9 @@ const socialIcons = [
 // page, or from the sign itself when the year isn't written yet.
 const SEASONS = allSeasons().map((s) => {
   const { fm, years } = getSignContent(s.slug);
-  return { ...s, blurb: (s.year > 2026 && years.find((y) => y.fm.year === s.year)?.fm.summary) || fm.inShort };
+  // An older year's season is folded up on the sign page, so link straight to it.
+  const href = `/astrology/signs/${s.slug}${years[0].fm.year > s.year ? `#${s.year}` : ""}`;
+  return { ...s, href, blurb: (s.year > 2026 && years.find((y) => y.fm.year === s.year)?.fm.summary) || fm.inShort };
 });
 const BUILT_AT = Date.now();
 

@@ -178,6 +178,10 @@ body {
   @apply mt-6 text-base font-semibold text-slate-900;
 }
 
+.astro-prose details {
+  @apply scroll-mt-24;
+}
+
 .astro-prose > :first-child {
   @apply mt-0;
 }

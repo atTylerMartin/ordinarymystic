@@ -12,11 +12,12 @@ const minute = () => Math.floor(Date.now() / 6e4) * 6e4;
  * before that season starts. The page is built with the season of the day it was
  * built (`builtAt`), then the browser goes by today's date. With no season to
  * show it leaves nothing behind. */
-export function SeasonFeature({ seasons, builtAt }: { seasons: (FeatureSeason & { blurb: string })[]; builtAt: number }) {
+export function SeasonFeature({ seasons, builtAt }: { seasons: (FeatureSeason & { blurb: string; href: string })[]; builtAt: number }) {
   const now = useSyncExternalStore(noop, minute, () => builtAt);
   const pick = pickSeason(seasons, now);
   if (!pick) return null;
-  const f = seasons.find((s) => s.start === pick.featured.start)!;
+  const find = (start: string) => seasons.find((s) => s.start === start)!;
+  const f = find(pick.featured.start);
   const upcoming = Date.parse(f.start) > now;
 
   return (
@@ -33,14 +34,14 @@ export function SeasonFeature({ seasons, builtAt }: { seasons: (FeatureSeason & 
           <p className="mt-1.5 max-w-2xl text-sm leading-relaxed text-slate-700">{f.blurb}</p>
           {pick.current && (
             <p className="mt-2 text-sm text-slate-600">
-              <Link href={`/astrology/signs/${pick.current.slug}`} className="underline underline-offset-4 hover:text-slate-900">
+              <Link href={find(pick.current.start).href} className="underline underline-offset-4 hover:text-slate-900">
                 {pick.current.name} season
               </Link>{" "}
               is still going until then.
             </p>
           )}
         </div>
-        <Link href={`/astrology/signs/${f.slug}`} className="inline-flex min-h-11 items-center gap-2 rounded-full bg-[var(--color-brand-accent)] px-5 text-sm font-medium text-white hover:bg-[var(--color-brand-accent-hover)]">
+        <Link href={f.href} className="inline-flex min-h-11 items-center gap-2 rounded-full bg-[var(--color-brand-accent)] px-5 text-sm font-medium text-white hover:bg-[var(--color-brand-accent-hover)]">
           Read about {f.name}
           <ArrowRight className="h-4 w-4" aria-hidden />
         </Link>
