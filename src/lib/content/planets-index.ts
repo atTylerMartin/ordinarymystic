@@ -24,5 +24,5 @@ export const PLANETS_INDEX = {
   listTitle: "Meet the seven",
   outerTitle: "What about Uranus, Neptune, and Pluto?",
   outer:
-    "They're real and they're in your chart, too. You need a telescope to follow them, so the astrologers who built this system never had them, and they don't rule signs or years the way I read. I treat them like the stage the other seven are standing on. They set the scene, and the seven do the talking.",
+    "They're real and they're in your chart, too. You need a telescope to follow them, so the astrologers who built this system never had them, and they don't rule signs or years the way I read. I treat them like the scenery behind everybody else. They set the mood, and the seven do the talking.",
 };
